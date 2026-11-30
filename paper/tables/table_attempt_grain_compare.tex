@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\caption{Paired package effects on the same XES3G5M fold~0 held-out
+attempts (ten seeds). KC-expanded predictions are collapsed to one row
+per $(user, item, timestamp)$ before scoring; attempt-trained runs already
+use that grain. Means and two-sided 95\% $t$ LCBs are in units of
+$10^{-3}$ evaluation AUC. Intersection size: 1634013 attempts, 5420 learners (mean over seeds).
+$L{=}400$ still differs in unit between the two trainings.
+Family~E follow-up. Not a family~C credit. Not Holm.}
+\label{tab:attempt-grain-compare}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contrast & Mean & LCB \\
+\midrule
+$\Delta^{\mathrm{KC\to att}}$ & +2.61 & +2.48 \\
+$\Delta^{\mathrm{att}}$ & +1.87 & +1.49 \\
+$\Delta^{\mathrm{KC\to att}}-\Delta^{\mathrm{att}}$ & +0.74 & +0.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
