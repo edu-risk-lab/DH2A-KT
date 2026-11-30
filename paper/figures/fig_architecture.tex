@@ -6,7 +6,7 @@
   >=Stealth,
   every node/.style={outer sep=1pt},
   box/.style={draw, rounded corners=2pt, align=center,
-              inner sep=4pt, text width=2.72cm, minimum height=1.55cm,
+              inner sep=3pt, text width=2.55cm, minimum height=1.45cm,
               fill=white},
   passbox/.style={draw, rounded corners=2pt, align=center,
               inner sep=4pt, text width=4.05cm, minimum height=1.85cm,
@@ -18,11 +18,11 @@
               inner sep=4pt, text width=4.05cm, minimum height=1.85cm,
               fill=white},
 ]
-\node[box, text width=2.35cm] (p0) {Train-only\\construction};
-\node[box, text width=2.35cm, right=0.22cm of p0] (audit) {Membership\\audit};
-\node[box, text width=2.35cm, right=0.22cm of audit] (avail) {Availability\\gate};
-\node[box, text width=2.35cm, right=0.22cm of avail] (twins) {Rung and\\control};
-\node[box, text width=2.45cm, right=0.22cm of twins] (gate) {One-sided $t$\\on test AUC};
+\node[box, text width=2.22cm] (p0) {Train-only\\construction};
+\node[box, text width=2.22cm, right=0.14cm of p0] (audit) {Membership\\audit};
+\node[box, text width=2.22cm, right=0.14cm of audit] (avail) {Availability\\gate};
+\node[box, text width=2.22cm, right=0.14cm of avail] (twins) {Rung and\\control};
+\node[box, text width=2.35cm, right=0.14cm of twins] (gate) {One-sided $t$\\on pooled eval.\ AUC};
 \draw[->, thick] (p0.east) -- (audit.west);
 \draw[->, thick] (audit.east) -- (avail.west);
 \draw[->, thick] (avail.east) -- (twins.west);

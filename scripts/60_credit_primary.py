@@ -83,6 +83,22 @@ JUNYI_SEC = (
         "junyi-sec_t-zero",
     ),
 )
+JUNYI_50K_HIST = (
+    (
+        "Junyi (50k) history-only fold 1",
+        1,
+        "junyi-hist-fold1_time-history",
+        "junyi-partial-fold1_no-time",
+        "junyi-hist-fold1_t-zero-history",
+    ),
+    (
+        "Junyi (50k) history-only fold 2",
+        2,
+        "junyi-hist-fold2_time-history",
+        "junyi-partial-fold2_no-time",
+        "junyi-hist-fold2_t-zero-history",
+    ),
+)
 JUNYI_FULL_HIST = (
     (
         "Junyi (full) history-only fold 0",
@@ -332,6 +348,33 @@ def main() -> int:
                 "old_val_seed": h["val"]["outcome_abs"],
                 "val_mean": h["val"]["mean"],
             }
+        )
+
+    # 50k Junyi history-only folds 1–2 (fold 0 is in HISTORY_JSON above).
+    for corpus, fold, on, no_time, t_zero in JUNYI_50K_HIST:
+        rows.append(
+            _extra_row(
+                corpus,
+                "Junyi (50k) history-only",
+                fold,
+                "History-only package",
+                "Package",
+                "E",
+                on,
+                no_time,
+            )
+        )
+        rows.append(
+            _extra_row(
+                corpus,
+                "Junyi (50k) history-only",
+                fold,
+                "History-only gap vs.\\ T-zero",
+                "Architecture",
+                "E",
+                on,
+                t_zero,
+            )
         )
 
     # All-learner Junyi history-only folds 0–2.

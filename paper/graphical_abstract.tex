@@ -1,59 +1,58 @@
 % Graphical abstract (TikZ; no generative-AI artwork).
 \documentclass[11pt]{article}
-\usepackage[margin=12mm,paperwidth=18cm,paperheight=9.6cm]{geometry}
+\usepackage[margin=8mm,paperwidth=18cm,paperheight=10.2cm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \pagestyle{empty}
 \begin{document}
 \centering
-{\large\bfseries Credit protocol: construct, audit membership leak, then credit}\\[6pt]
+{\large\bfseries Credit protocol: train-only construction, audit, then credit}\\[4pt]
 \begin{tikzpicture}[
   font=\scriptsize\sffamily,
   >=Stealth,
   every node/.style={outer sep=1pt},
   box/.style={draw, rounded corners=2pt, align=center,
-              inner sep=4pt, text width=2.72cm, minimum height=1.55cm,
+              inner sep=3.5pt, text width=2.45cm, minimum height=1.35cm,
               fill=white},
   passbox/.style={draw, rounded corners=2pt, align=center,
-              inner sep=4pt, text width=4.05cm, minimum height=1.85cm,
+              inner sep=3.5pt, text width=4.15cm, minimum height=1.75cm,
               fill=green!8},
   warnbox/.style={draw, rounded corners=2pt, align=center,
-              inner sep=4pt, text width=4.05cm, minimum height=1.85cm,
+              inner sep=3.5pt, text width=4.15cm, minimum height=1.75cm,
               fill=orange!12},
   failbox/.style={draw, densely dashed, rounded corners=2pt, align=center,
-              inner sep=4pt, text width=4.05cm, minimum height=1.85cm,
+              inner sep=3.5pt, text width=4.15cm, minimum height=1.75cm,
               fill=white},
 ]
-\node[box] (p0) {Train-only\\construction\\$E_{\mathrm{pre}}$ / Q--KC};
-\node[box, right=0.32cm of p0] (audit) {Hyperedge\\leakage audit};
-\node[box, right=0.32cm of audit] (twins) {Laddered ablation\\(cap.\ / arch.\ / pkg)};
-\node[box, right=0.32cm of twins] (gate) {Credit rules, $\tau{=}{+}0.002$:\\all 5 seeds $\Delta\mathrm{val}\ge\tau$;\\lower 95\% bound $\ge\tau$};
+\node[box] (p0) {Train-only\\construction};
+\node[box, right=0.22cm of p0] (audit) {Membership\\audit};
+\node[box, right=0.22cm of audit] (avail) {Availability\\gate};
+\node[box, right=0.22cm of avail] (twins) {Rung and\\designated control};
+\node[box, right=0.22cm of twins] (gate) {10 seeds, pooled\\eval.\ AUC; Holm (C)\\or BH (E)};
 \draw[->, thick] (p0.east) -- (audit.west);
-\draw[->, thick] (audit.east) -- (twins.west);
+\draw[->, thick] (audit.east) -- (avail.west);
+\draw[->, thick] (avail.east) -- (twins.west);
 \draw[->, thick] (twins.east) -- (gate.west);
 
-\node[passbox, below=0.95cm of p0.south west, anchor=north west] (pass)
-  {XES3G5M, LSTM. Package credited:\\Linear $\log(1{+}\Delta t)$ branch\\($5/5$; observed and zero incidence)};
-\node[warnbox, right=0.28cm of pass] (warn)
-  {Aligned-gap contrast:\\positive vs T-zero / T-misaligned,\\below $+0.002$ ($0/5$). Not separately credited};
-\node[failbox, right=0.28cm of warn] (fail)
-  {Not credited at 5 seeds:\\incidence; grouping; exp.\ forgetting.\\1-seed: HypergraphConv, other metadata};
-
-\coordinate (fork) at ([yshift=-0.38cm]gate.south);
+\node[passbox, below=0.78cm of p0.south west, anchor=north west] (pass)
+  {Family C, credited:\\XES3G5M LSTM time\\package, KC-expanded rows};
+\node[warnbox, right=0.22cm of pass] (warn)
+  {Positive, not credited:\\aligned gap on every\\XES fold after Holm};
+\node[failbox, right=0.22cm of warn] (fail)
+  {Not credited (primary):\\ASSISTments; attention\\encoder; incidence};
+\coordinate (fork) at ([yshift=-0.32cm]gate.south);
 \draw[thick] (gate.south) -- (fork);
 \draw[->, thick] (fork) -| (pass.north);
 \draw[->, thick] (fork) -| (warn.north);
 \draw[->, thick] (fork) -| (fail.north);
 
 \node[draw, rounded corners=2pt, align=left, inner sep=4pt,
-      text width=13.25cm, fill=blue!5,
-      below=0.35cm of pass.south west, anchor=north west] (transfer)
-  {\textbf{Transfer, same control levels and both rules.}
-   Attention encoder in place of the LSTM: no time message credited.
-   ASSISTments~2012, XES recipe: package credited on folds 0 and 2,
-   consistent-positive on fold 1; aligned gap not credited.
-   Corpus config or 1{,}000\,s timestamps: nothing credited.
-   Junyi, all learners: package and aligned gap credited.
-   Credit is reported per corpus, backbone, recipe, export, and fold.};
+      text width=13.4cm, fill=blue!5,
+      below=0.28cm of pass.south west, anchor=north west] (note)
+  {\textbf{Same protocol, different labels.} Attention and ASSISTments stay
+   uncredited under Holm. With one row per attempt the XES package is
+   positive, not credited. A next-response leak simulation raises test AUC
+   by $5.25\times10^{-3}$ (family D) and is caught by the provenance audit,
+   not by the credit rule.};
 \end{tikzpicture}
 \end{document}

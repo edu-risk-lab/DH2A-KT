@@ -72,7 +72,7 @@ choose $\tau$ or the rule.
   \item \textbf{Family C (primary analysis family).} The primary claims
   of this paper under attempt-onset inputs: zero-incidence package
   versus no time; aligned gap versus T-zero; and capacity-matched
-  question--KC incidence, each on the LSTM reference recipe across
+  question--KC incidence, each on the LSTM reference training configuration across
   corpora and folds where run, plus the same three time and incidence
   contrasts under the attention encoder on XES3G5M (second encoder, same
   corpus). Size: $29$ contrasts after Junyi attempt-onset inputs that
@@ -80,12 +80,14 @@ choose $\tau$ or the rule.
   (Section~\ref{sec:junyi-onset-audit}).
   \item \textbf{Family E (exploratory).} Secondary or sensitivity
   contrasts: history-only Junyi gaps on the $50{,}000$-learner subsample
-  and on all-learner folds~0--2 (LSTM and attention encoder);
+  (folds~0--2) and on all-learner folds~0--2 (LSTM and attention encoder);
   attention-encoder time contrasts on ASSISTments (second encoder on a
-  second corpus under the untuned LSTM recipe); the Junyi seconds
+  second corpus under the untuned LSTM training configuration); the Junyi seconds
   unit check (Section~8.1); observed-incidence
   packages; the ASSISTments $1{,}000$\,s export; and other
-  architecture-matched gap variants beyond T-zero.
+  architecture-matched gap variants beyond T-zero. Size: $56$ contrasts.
+  The collapsed-attempt three-arm comparison is family~E-follow-up
+  (BH over those three rows only) and is not counted in the $56$.
   \item \textbf{Family D (diagnostic, no credit).} Contrasts that use an
   input unavailable at prediction time: Junyi completion-time query
   gaps (microseconds and seconds), the synthetic leakage simulation, and the blocked Junyi onset
@@ -136,9 +138,12 @@ the equivalence does not extend to decisions after Holm or
 Benjamini--Hochberg adjustment.
 
 \paragraph{Rule history}
-An earlier analysis used validation AUC with a two-sided 95\% interval
-bound and an every-seed threshold (the interval and seed rules;
-\ref{app:ten-seed-stats}). Pooled-evaluation and archived test-only
+An earlier analysis used selection AUC (the internal checkpoint split;
+earlier drafts called this validation AUC) with a two-sided 95\%
+interval bound and an every-seed threshold (the interval and seed
+rules; \ref{app:ten-seed-stats}). Earlier drafts also called the
+primary field test AUC; it is the pooled original-valid$\cup$test AUC
+(\texttt{dh2\_kt\_auc}). Pooled-evaluation and archived test-only
 outcomes under those rules had already been computed
 (Table~\ref{tab:credit-test-10seed};
 DOI \url{https://doi.org/10.5281/zenodo.23558062}) when the primary rule
@@ -154,9 +159,9 @@ because Holm adjustment controls family-wise error within family~C
 Table~\ref{tab:credit-primary-changes} places the old interval-rule
 label beside the new primary-rule label, with mean, LCB, and $k/10$,
 for every family~C row that changes; the two ASSISTments~2012
-reference-recipe packages credited under the earlier interval rule are
+reference-configuration packages credited under the earlier interval rule are
 Positive, not credited, under the primary rule, while the other $27$
-family~C rows keep the same outcome. Validation-AUC maps under the
+family~C rows keep the same outcome. Selection-AUC maps under the
 earlier rules remain in \ref{app:ten-seed-stats} as archived
 supplements, not as the decisions of this paper.
 
@@ -181,8 +186,9 @@ deviation is smaller than the between-seed one for every contrast shown.
 A learner-clustered bootstrap of the same family~C pairs
 (Table~\ref{tab:learner-bootstrap}) reports sampling uncertainty over
 held-out learners; it does not replace the seed-level credit test.
-A credit on one encoder and a non-credit on the other is not a test
-that the two effects differ.
+A credit on one encoder and a non-credit on the other is not, by
+itself, a test that the two effects differ;
+Section~\ref{sec:encoder-split} reports one.
 
 \subsection{Registering a message}
 \label{sec:protocol-register}
@@ -191,8 +197,12 @@ the ladder only after an availability and provenance audit, with a
 declared rung, designated control, family, fixed paired seeds (ten in
 this paper), and an outcome under the primary rule. A worked registration
 checklist is archived with the repository (Data Availability Statement).
+Here \emph{credited} means the Holm- or BH-adjusted one-sided test of
+$H_0{:}\,\mu\le\tau$ rejects at $\alpha{=}0.025$; it is not a causal
+attribution and not a claim of educational value.
 
-\begin{algorithm}[t]
+\FloatBarrier
+\begin{algorithm}[H]
 \caption{Register a message on the credit ladder.}
 \label{alg:register}
 \begin{algorithmic}[1]
@@ -217,3 +227,4 @@ checklist is archived with the repository (Data Availability Statement).
 \STATE Report the outcome with corpus, backbone, rung, family, and $k/|S|$; a package credit does not credit the input alone
 \end{algorithmic}
 \end{algorithm}
+\FloatBarrier

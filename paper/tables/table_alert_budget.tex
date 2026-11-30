@@ -9,9 +9,12 @@ Family~E; does not decide credit.}
 \label{tab:alert-budget}
 \centering
 \footnotesize
-\begin{tabular}{@{}lrrrrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{\hspace{10pt}}rrr@{}}
 \toprule
-$k$ & True (pkg) & False (pkg) & Learners (pkg) & True (no time) & False (no time) & Learners (no time) \\
+& \multicolumn{3}{c}{Package} & \multicolumn{3}{c}{No time} \\
+\cmidrule(r){2-4}\cmidrule(l){5-7}
+$k$ & True & False & Learners & True & False & Learners \\
 \midrule
 1\% & 15471 & 931 & 3011 & 15364 & 1038 & 3051 \\
 5\% & 65390 & 16622 & 4972 & 64916 & 17096 & 4981 \\

@@ -1,10 +1,10 @@
 \begin{table}[tbp]
-\caption{Confirmatory time-versus-boundary comparison on XES3G5M fold~0
-with one row per attempt (docs/preregistration\_2026-11-05.md
-Section~6). LSTM reference recipe, ten seeds, pooled held-out
-evaluation AUC, $\tau{=}{+}2.0\times 10^{-3}$, family~E (BH over these
-three contrasts). The two branched arms share 256 time-map parameters.
-Not added to the 29 family~C rows.}
+\caption{Locked follow-up time-versus-boundary comparison on XES3G5M fold~0
+with one row per attempt. LSTM reference training configuration, ten seeds,
+pooled held-out evaluation AUC, $\tau{=}{+}2.0\times 10^{-3}$,
+family~E-follow-up (BH over these three contrasts; not in Data Availability
+family~E). The two branched arms share 256 time-map parameters.
+Not added to the 29 family~C rows. $k/10$ is a seed count, not an AUC.}
 \label{tab:attempt-threeway}
 \centering
 \footnotesize
@@ -12,8 +12,8 @@ Not added to the 29 family~C rows.}
 \toprule
 Contrast & Mean [LCB] ($k/10$) & $p_{\tau}^{\mathrm{BH}}$ & $p_{0}^{\mathrm{BH}}$ & Out. \\
 \midrule
-Package vs.\ no time & +1.87 [+1.50] (4/10) & 1.000 & 0.000 & P \\
-T-boundary vs.\ no time & +1.35 [+1.02] (1/10) & 1.000 & 0.000 & P \\
+Package vs.\ no time & +1.87 [+1.50] (4/10) & 1.000 & {$< 0.001$} & P \\
+T-boundary vs.\ no time & +1.35 [+1.02] (1/10) & 1.000 & {$< 0.001$} & P \\
 Package vs.\ T-boundary & +0.52 [+0.21] (0/10) & 1.000 & 0.002 & P \\
 \bottomrule
 \end{tabular}

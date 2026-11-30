@@ -1,17 +1,15 @@
 \begin{table}[tbp]
 \caption{Learner-clustered bootstrap of family~C contrasts
-(docs/preregistration\_primary\_rule.md Section~5;
-$B{=}2000$ resamples of held-out learners, seed 20261023).
+($B{=}2000$ resamples of held-out learners, seed 20261023).
 Mean $\Delta$ is the mean over ten seeds of pooled held-out
 evaluation AUC (on minus control), $\times 10^{-3}$. The 95\%
 percentile interval resamples learners, not training seeds.
-SD$_{\mathrm{seed}}$ is the sample SD of the ten paired
-$\Delta_s$; SD$_{\mathrm{learn}}$ is the bootstrap SD of that
-mean. Acc.\ flip is the mean paired change in accuracy at $0.5$
+SD$_{\mathrm{seed}}$ is the sample SD of one seed-level
+$\Delta_s$; SD$_{\mathrm{learn}}$ is the bootstrap SD of the
+mean over ten seeds (different estimators). Acc.\ flip is the mean paired change in accuracy at $0.5$
 ($\times 10^{-3}$); Flip~\% is the share of scored positions
 whose $0.5$ decision differs between arms. These intervals do
-not decide credit. A credited LSTM package and an uncredited
-attention package is not a test that the two effects differ.}
+not decide credit.}
 \label{tab:learner-bootstrap}
 \centering
 \scriptsize

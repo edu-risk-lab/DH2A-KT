@@ -20,28 +20,31 @@ and onset gaps are family~D
 (Table~\ref{tab:credit-primary-c}) & Effects are heterogeneous across
 settings; an aligned gap is credited at attempt onset on any corpus;
 next-item selection before the item opens inherits the package credit \\
-On XES3G5M the credit rests on the package rung only &
+On XES3G5M the credit rests on the package rung only, and only on
+KC-expanded rows &
 Package credited on three folds; aligned gap vs.\ T-zero positive, not
-credited after Holm, on every fold & Aligned gap input is credited on
-XES3G5M; the package credit is an input effect \\
+credited after Holm, on every fold; one row per attempt: package
+positive, not credited (Table~\ref{tab:attempt-threeway}) & Aligned gap
+input is credited on XES3G5M; the package credit is an input effect;
+the package is credited at one row per attempt \\
 The question--KC incidence message is not credited on this fusion &
-Capacity-matched unsupported (mean $-0.04\times 10^{-3}$ test AUC) &
+Capacity-matched unsupported (mean $-0.04\times 10^{-3}$ evaluation AUC) &
 Question--KC relations are useless under a richer fusion \\
 The credit rules do not detect leakage; availability and hint
 provenance must be audited before credit &
 Illustrative leaked hint $+5.25\times 10^{-3}$ test AUC, $10/10$ seeds above $\tau$;
 Junyi onset fails L2 ($60.5\%$ vs.\ $3.0\%$ overlap on multi- vs.\
 single-attempt rows)
-(Tables~\ref{tab:leak-simulation}; Section~\ref{sec:junyi-onset-audit}) &
+(Table~\ref{tab:leak-simulation}; Section~\ref{sec:junyi-onset-audit}) &
 The simulated classes describe a public corpus; an audit without
 provenance detects every leak \\
-Of the inherited pairwise leakage diagnostics, only group membership
+Of four restated pairwise leakage diagnostics, only group membership
 works on hyperedge projections & Membership leak $0{\to}1$ under the
 full-log control and $0{\to}0.964$ with one held-out learner added; TBMR
 does not separate the arms; $|\rho|$ is degenerate
 & The audit taxonomy is validated as a whole; the membership rate
 measures the amount of leakage \\
-Contextual baselines locate the recipe &
+Contextual baselines locate the training configuration &
 Training-envelope GIKT; inherited and $12$-point grid-tuned AKT and
 \textit{simpleKT} & Tuning-matched superiority \\
 \bottomrule

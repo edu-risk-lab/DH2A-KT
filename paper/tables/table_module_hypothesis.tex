@@ -25,13 +25,13 @@ Q$\leftarrow$KC incidence control & Incidence content raises AUC when maps stay 
 Unsupported (primary rule) \\
 Linear $\Delta t$ branch & The timing package raises AUC &
 Credited on XES3G5M LSTM, three folds, package rung only \\
-T-zero / T-misaligned & Aligned gap input, with maps held fixed, clears $+2.0\times 10^{-3}$ &
+T-zero / T-misaligned & Aligned gap input, projection architecture retained and each arm retrained, clears $+2.0\times 10^{-3}$ &
 Positive, not credited (primary rule) \\
 History-only gap on Junyi & The Junyi gap credit survives without the
 query-side gap & Positive, not credited (family~E;
 Table~\ref{tab:junyi-history}) \\
 Simulated leaked hint & The credit rules reject an outcome-dependent hint &
-Would be credited ($5/5$); caught only with hint provenance
+Would be credited ($10/10$); caught only with hint provenance
 (Table~\ref{tab:leak-simulation}) \\
 HypergraphConv on chain hyperedges & Multi-way passing raises AUC on this backbone &
 Single-seed diagnostic; descriptive only \\

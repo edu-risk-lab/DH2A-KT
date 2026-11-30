@@ -1,6 +1,5 @@
-A credit protocol validates auxiliary knowledge in knowledge tracing.
-Each message gets one of three outcomes against a designated control.
-Primary rule: one-sided paired t on pooled held-out evaluation AUC at +0.002; Holm (C) / BH (E).
-XES3G5M LSTM: time package credited on three folds; aligned gap is not.
-No primary ASSIST2012 or attention-encoder contrast is credited.
+A credit protocol validates each auxiliary KT input against a control.
+Ten seeds, three outcomes, pooled held-out AUC; Holm (C) or BH (E).
+XES3G5M LSTM time package credited only on KC-expanded rows.
+With one row per attempt the package is positive, not credited.
 Availability and provenance audits catch leaks the credit rule misses.

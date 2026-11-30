@@ -74,34 +74,27 @@ city={Hanoi},
 country={Vietnam}}
 
 \begin{abstract}
-Knowledge tracing systems add auxiliary knowledge, such as concept
-graphs or response timing, to a sequence model and are usually judged
-by one area under the receiver operating characteristic curve (AUC),
-which hides which component earned the gain; knowledge built from the
-full log can also leak held-out learners into training. We propose a
-credit protocol that builds auxiliary knowledge from training learners
-only, audits membership and input availability, compares each component
-with a control declared in advance, and assigns one of three outcomes
-from ten paired seeds under Holm (family-wise error) or
-Benjamini--Hochberg (false-discovery rate) adjustment on pooled
-held-out evaluation AUC.
-Unlike ablations that remove an input together with its weights, the
-protocol separates the input from the weights that read it. We apply it
-to one elapsed-time component on three corpora, two encoders, and three
-learner folds as a reanalysis of collected ten-seed runs under a rule
-fixed after an earlier interval/seed map was known; it is not a
-confirmatory test on unused data. Only the full time package on XES3G5M
-with a recurrent tracer is credited; the aligned gap input alone stays
-positive and is not credited. Nothing is credited with an attention
-encoder or on ASSISTments~2012. On Junyi, gaps that are not available at
-prediction time are reported as leakage diagnostics rather than credit.
-In a simulation, a hint chosen with knowledge of the next response
-raises test-only AUC by $0.00525$ over ten paired seeds and would be
-labelled credited under the earlier interval/seed rules; that
-calculation is a family~D diagnostic, not the primary ten-seed Holm
-rule, and only a provenance audit flags it. Compared with single-AUC comparisons, the protocol
-states which component, control, and input availability a reported gain
-rests on.
+Knowledge tracing systems add auxiliary knowledge (graphs or timing)
+to a sequence model and are usually judged by one area under
+the receiver operating characteristic curve (AUC). That score hides
+which component earned the gain, and knowledge built from the full log
+can leak held-out learners into training. We propose a credit protocol
+that builds auxiliary knowledge from training learners only, audits
+membership and input availability, compares each component with a
+declared control, and assigns one of three outcomes from ten paired
+seeds on pooled held-out evaluation AUC, family-wise adjusted.
+We apply it to one elapsed-time component on three corpora, two encoders, and
+three learner folds, as a reanalysis of collected ten-seed runs. In the primary family,
+only the full time package on XES3G5M with a recurrent tracer is
+credited, and only on rows expanded to one per knowledge component; the aligned gap input stays
+positive and is not credited. With one row per attempt the package is
+positive and not credited. Nothing in that family is credited with an
+attention encoder or on ASSISTments~2012. On Junyi, gaps unavailable at
+prediction time are leakage diagnostics, not credit. A simulated leak
+of the next response raises test-only AUC by $0.00525$ over ten seeds
+and would be credited under the earlier interval/seed rules; it is
+flagged only by a provenance audit. The protocol states which
+component, control, and availability a reported gain rests on.
 \end{abstract}
 
 \begin{keyword}
@@ -154,32 +147,18 @@ outcomes.
 
 When the protocol is applied to one elapsed-time message on two
 encoders, three corpora, and three learner folds, as a reanalysis of
-the collected ten-seed runs, primary-family credit
-decisions differ by setting (Table~\ref{tab:credit-primary-c}), though
-ASSISTments package means remain close to the XES3G5M ones and are not
-shown heterogeneous here. On XES3G5M with a recurrent tracer the time
-package is credited on every learner fold, but only as a package: the
-aligned gap stays positive and is not credited after Holm adjustment on
-every fold (means about $+1.9$ to $+2.0\times 10^{-3}$), so a
-package-level ablation overstates what the gap input contributes. That
-package credit is for attempt-onset scoring with a query-side gap; a
-tutor that must choose the next item before it opens cannot claim the
-same package. On ASSISTments~2012 and under an attention encoder on
-XES3G5M, no primary-family contrast is credited; the same attention
-package on the ASSISTments one-second export is exploratory and
-likewise not credited. Junyi completion-time query gaps look strong but
-are family~D diagnostics: they include the duration of the scored item.
-A history-only Junyi gap, which is available at attempt onset, is
-positive on every seed and not credited (family~E), as is the
-history-only package on XES3G5M. A rebuilt attempt-onset gap that moves
-with post-response retries fails an availability check and is likewise
-excluded from credit (Section~\ref{sec:junyi-onset-audit}). Nothing is
-credited on a coarse timestamp export. A single-setting ablation would have credited too
-much or too little. An illustrative simulation adds a second warning: a
-leaked hint would be labelled credited under the earlier
-interval/seed rules applied to ten paired seeds (family~D, not the
-primary Holm rule) and is flagged only by an audit that records how
-each hint was chosen, so the rules are not a substitute for that audit.
+the collected ten-seed runs, four results follow
+(Table~\ref{tab:credit-primary-c}). First, primary-family credit is
+only the time package on XES3G5M with a recurrent tracer, and only as
+a package: the aligned gap stays positive and is not credited after
+Holm adjustment. Second, no primary ASSISTments, attention-encoder, or
+attempt-onset Junyi contrast is credited. Third, that package credit
+holds on KC-expanded rows; with one row per attempt the package is
+positive and not credited
+(Section~\ref{sec:nov5-followup}). Fourth, a leaked hint would be
+labelled credited under the earlier interval/seed rules on ten paired
+seeds; it is flagged only by a provenance audit, so the credit rules
+are not a substitute for that audit.
 
 \subsection{Research questions and contributions}
 Three questions organise the empirical sections.
@@ -187,31 +166,40 @@ Three questions organise the empirical sections.
   \item \textbf{RQ1.} Does a declared control separate credit for an
   input from credit for the weights that read it?
   \item \textbf{RQ2.} How do credit decisions change with corpus,
-  encoder, recipe, and control rung under the primary multiplicity rule?
+  encoder, training configuration, and control rung under the primary multiplicity rule?
   \item \textbf{RQ3.} What do availability and provenance audits catch
   that the credit rule alone does not?
 \end{itemize}
 \begin{itemize}
-  \item \textbf{C1 (protocol; RQ1).} Three control rungs, three families,
-  three outcomes under a one-sided paired credit test at
+  \item \textbf{C1 (protocol; RQ1).} A credit protocol that a package
+  ablation does not supply: train-only construction, an availability
+  and provenance gate, a designated control that can retain the
+  projection architecture while retraining each arm, and three
+  statistical outcomes under a one-sided paired test at
   $\tau{=}{+}2.0\times 10^{-3}$ on pooled held-out evaluation AUC with
-  Holm (family~C) or Benjamini--Hochberg (family~E) adjustment, an
-  availability gate, and an algorithm
-  for registering a new message (Section~\ref{sec:protocol},
-  Algorithm~\ref{alg:register}; Table~\ref{tab:evidence-types}).
+  Holm (family~C) or Benjamini--Hochberg (family~E) adjustment
+  (Section~\ref{sec:protocol}, Algorithm~\ref{alg:register};
+  Table~\ref{tab:evidence-types}). Credited means that the adjusted test
+  rejects $H_0{:}\,\mu\le\tau$; it is not a causal attribution.
   \item \textbf{C2 (credit map; RQ2).} On two encoders, three corpora,
   and three learner folds, the primary family credits the full time
-  package on XES3G5M with the recurrent tracer; the aligned gap input
-  is not credited, nor is any primary ASSISTments or attention-encoder
-  contrast (Section~\ref{sec:transfer-ladder},
-  Table~\ref{tab:credit-primary-c}, Figure~\ref{fig:credit-forest}).
-  Those labels are a reanalysis, not a test that the LSTM and attention
-  effects differ.
-  \item \textbf{C3 (audit; RQ3).} Membership is the only pairwise
-  hyperedge diagnostic that separates a leaky set from a clean one
+  package on XES3G5M with the recurrent tracer on KC-expanded rows; the
+  aligned gap input is not credited, nor is any primary ASSISTments or
+  attention-encoder contrast (Section~\ref{sec:transfer-ladder},
+  Table~\ref{tab:credit-primary-c}; Figure~\ref{fig:credit-forest} in
+  the Supporting Information).
+  With one row per attempt the package is positive and not credited
+  (Section~\ref{sec:nov5-followup}). On XES3G5M the package effect is
+  larger with the LSTM than with the attention encoder
+  ($+0.94$ $[{+}0.79,{+}1.11]\times 10^{-3}$ AUC;
+  Section~\ref{sec:encoder-split}); we do not test the difference
+  between ASSISTments and XES3G5M.
+  \item \textbf{C3 (audit; RQ3).} Of four restated pairwise diagnostics,
+  only membership separates a leaky hyperedge set from a clean one;
+  a group-membership leak rate is added here for hyperedge projections
   (Section~\ref{sec:leakage-ext}). An illustrative hint simulation would
   be labelled credited under the earlier interval/seed rules on ten
-  paired seeds (family~D) and is flagged only by provenance
+  paired seeds and is flagged only by provenance
   (Section~\ref{sec:leak-sim}); a Junyi onset rebuild fails L2 and is
   excluded from credit (Section~\ref{sec:junyi-onset-audit}).
 \end{itemize}
@@ -248,11 +236,10 @@ the recurrent knowledge tracing machine of Lai et
 al.~\cite{lai2021rktm} enriches factorisation-based tracers with
 temporal knowledge states. Badran et al.~\cite{badran2025leakage}
 encode step recency (rows since a concept last appeared), which differs
-from the wall-clock gap studied here. These papers evaluate components
-by ablations that remove an input together with its parameters, and
-report one AUC per variant. The question
-here is which of their messages survives a designated control, and on
-which corpus and backbone.
+from the wall-clock gap studied here. Several of those evaluations
+report one AUC per variant after removing an input together with its
+parameters. The question here is which of their messages survives a
+designated control, and on which corpus and backbone.
 
 \subsection{Evaluation reliability and leakage in knowledge tracing}
 \label{sec:related-leakage}
@@ -280,9 +267,9 @@ variants that prevent it; their later work removes it in the input
 embedding and adds recency embeddings \cite{badran2025leakage}. Our
 evaluation closes the same channel at scoring time instead, by masking
 repeat-row targets (Section~\ref{sec:clean-protocol}), so the two
-approaches can give different absolute AUCs on the same corpus. The pairwise audit that we reuse
-\cite{daominh2026p0} bounds graph-mediated leakage of prerequisite and
-similarity edges under train-only construction. Outside KT, Kapoor and
+approaches can give different absolute AUCs on the same corpus.
+Prerequisite and similarity graphs used here are built from training
+learners only (Section~\ref{sec:p0-selfcontained}). Outside KT, Kapoor and
 Narayanan~\cite{kapoor2023leakage} give a taxonomy of leakage, and
 Bouthillier et al.~\cite{bouthillier2021variance} show that variance
 from data sampling, initialisation, and hyperparameter choice markedly
@@ -305,13 +292,13 @@ provenance'', ``KT label leakage'', ``question-level evaluation'', and
 Let $\mathcal{D}=\{(u,t,q,c,y)\}$ be a KT log with learner $u$,
 timestamp $t$, item $q$, KC $c$, and correctness
 $y\in\{0,1\}$. Three learner folds partition learners with split seeds
-$42/43/44$, as in the pairwise audit \cite{daominh2026p0}. Within each
+$42/43/44$. Within each
 fold the credit runs carve an internal selection split from the training
 learners only ($\mathrm{val\_frac}{=}0.1$) for early stopping and
 checkpoint choice. The fold's original validation and original test
 learners are held out of training and of that internal selection; primary
 AUC is pooled over their union (pooled held-out evaluation AUC). The
-$0.7/0.1/0.2$ ratios of the pairwise audit describe the external
+$0.7/0.1/0.2$ ratios describe the external
 partition into training, original-validation, and original-test learner
 pools; they are not a second selection/evaluation split inside the credit
 runs. Training seeds are a separate family that initialises models: the
@@ -324,9 +311,9 @@ of an earlier five-seed map and of the contextual baselines.
 For each fold $f$, prerequisite and similarity edges
 $E_{\mathrm{pre}}^f$ and $E_{\mathrm{sim}}^f$ are built from
 training-fold interactions only and cycle-pruned to a directed acyclic
-graph (DAG) \cite{daominh2026p0}. Four pairwise diagnostics are
-computed on the train-only graph against held-out learners; their
-symbols follow \cite{daominh2026p0}.
+graph (DAG). Four pairwise diagnostics are
+computed on the train-only graph against held-out learners; the
+symbols are restated here.
 $\mathrm{ECR}^{\mathrm{flag}}$ is a structural learner-overlap indicator,
 and $\mathrm{ECR}^{\mathrm{overlap}}$ is held-out pattern overlap on
 retained edges. $|\rho|$ is the magnitude of the Pearson correlation
@@ -334,10 +321,11 @@ between edge weight and held-out outcome. TBMR, the temporal boundary
 mixing rate, is the share of
 post-cutoff training mass that supports retained prerequisite
 transitions; it is a within-train temporal measure, not a train/test
-violation. Switching
-from full-log to train-only construction shifts baseline AUC by at most
-$0.003$ on XES3G5M, ASSISTments~2012, and Junyi \cite{daominh2026p0}.
-That code is fixed at commit \texttt{5e3d6a0}.
+violation. These pairwise diagnostics were introduced in a companion
+manuscript by the same authors (under review); their code is pinned at
+commit \texttt{5e3d6a0} of
+\url{https://github.com/edu-risk-lab/leakage-controlled-kt-audit}
+(Data Availability Statement).
 
 A hyperedge $h=(\kappa,\{(\tau_i,e_i)\},f)$ has a kind $\kappa$
 (path-derived concept group, session, discussion thread, or teacher
@@ -415,8 +403,8 @@ inside the tracer: a two-layer causal
 Transformer encoder (four heads, feed-forward width twice the hidden
 size, sinusoidal positions, causal mask) replaces the LSTM, and the
 inputs, the time branch, the query, and the readout are unchanged. It
-uses the same reference recipe as the LSTM and was not tuned
-separately.
+uses the same reference training configuration as the LSTM and was not
+tuned separately.
 
 \subsection{Hyperedge membership audit}
 \label{sec:leakage-ext}
@@ -471,7 +459,7 @@ XES3G5M \cite{liu2023xes3g5m} is the reference corpus: 18{,}066
 learners, 7{,}652 items, 865~KCs, and 5{,}549{,}635 attempts, which
 expand to 6{,}413{,}353 KC-level rows. ASSISTments~2012
 \cite{feng2009assist} and Junyi \cite{chang2015junyi}, as
-processed by the pairwise audit \cite{daominh2026p0}, are the transfer
+processed in the pinned train-only pipeline, are the transfer
 corpora. On ASSISTments~2012 the train-only incidence links $51{,}321$
 of $53{,}086$ items (mean degree $0.97$). Junyi has about 25~million
 interactions and items map one-to-one to KCs, so no incidence contrast
@@ -482,7 +470,7 @@ single-seed diagnostics (\ref{app:foundational-assist}).
 
 Table~\ref{tab:gap-descriptives} describes the gap on each corpus. Two
 properties of the processed corpora bear on the time message. In the
-ASSISTments~2012 export of the pairwise audit, start times are stored
+ASSISTments~2012 export used here, start times are stored
 at a resolution of $1{,}000$\,s, so $82.7\%$ of non-first rows have a
 zero gap between distinct items ($82.9\%$ in
 Table~\ref{tab:gap-descriptives} also counts the repeat KC-rows of one
@@ -513,39 +501,46 @@ timed arm.
 \input{tables/table_gap_descriptives}
 \input{tables/table_availability}
 
-\subsection{Recipes and seeds}
+\subsection{Training configurations and seeds}
 \label{sec:credit-gate}
-Every arm within a setting shares one recipe. The reference recipe has
-no concept or session hypergraph, batch~16, at most 30~epochs, and early
-stopping with patience~5 on validation AUC. It is used on XES3G5M (both
-encoders), on the attention encoder on the ASSISTments one-second
-export (exploratory), on all Junyi learners (LSTM, and the attention
-encoder as an exploratory history-only ladder), and on a second
-ASSISTments~2012 ladder. A first ASSISTments~2012 ladder and a Junyi
-subsample (first $50{,}000$ training and evaluation learners) keep their
-corpus configurations (concept-prerequisite hypergraph on, batch~32,
-10~epochs), so for those rows corpus and recipe change together. Every
-credit contrast uses the ten training seeds of Section~\ref{sec:prelim}.
-Every setting except the $1{,}000$\,s ASSISTments export is run on
-learner folds~0, 1, and~2. Folds~1 and~2 repeat the package and the
-aligned gap against T-zero; on the attention encoder and on
-ASSISTments~2012 under its corpus configuration they repeat every
-fold-0 contrast. The seed-42 runs of the XES3G5M reference arms were
-retrained for this map and reproduced the stored validation and test
-AUCs exactly. Primary credit outcomes use pooled held-out evaluation
-AUC; validation
-AUC selects the checkpoint and is reported beside the primary map. A
-matched optimiser grid for the tracer on XES3G5M fold~0
+Every arm within a setting shares one training configuration. The
+reference configuration has no concept or session hypergraph, batch~16,
+at most 30~epochs, and early stopping with patience~5 on selection AUC.
+It is used on XES3G5M (both encoders), on the attention encoder on the
+ASSISTments one-second export (exploratory), on all Junyi learners
+(LSTM, and the attention encoder as an exploratory history-only
+ladder), and on a second ASSISTments~2012 ladder. A first
+ASSISTments~2012 ladder and a Junyi subsample (first $50{,}000$
+training and evaluation learners) keep their corpus configurations
+(concept-prerequisite hypergraph on, batch~32, 10~epochs), so for those
+rows corpus and optimiser settings change together. Every credit
+contrast uses the ten training seeds of Section~\ref{sec:prelim}. Every
+setting except the $1{,}000$\,s ASSISTments export is run on learner
+folds~0, 1, and~2. Folds~1 and~2 repeat the package and the aligned gap
+against T-zero; on the attention encoder and on ASSISTments~2012 under
+its corpus configuration they repeat every fold-0 contrast. The seed-42
+runs of the XES3G5M reference arms were retrained for this map and
+reproduced the stored validation and test AUCs exactly. Primary credit
+outcomes use pooled held-out evaluation AUC; selection AUC selects the
+checkpoint and is reported beside the primary map. A matched optimiser
+grid for the tracer on XES3G5M fold~0
 (Section~\ref{sec:baselines-reuse}) is contextual and outside the credit
-map. The run plan in the repository schedules the map, its five-seed
-predecessor, the leakage simulation, the attention-ASSISTments and
-attention-Junyi exploratory arms, and the tracer grid; each training run uses one
-NVIDIA RTX~3090 (24\,GB). The ladder alone has $1{,}358$ finished
-training stamps; $462$ of them record wall time ($332$ GPU-hours), and
-imputing that mean duration to the remainder gives about $980$
-GPU-hours for the ladder on one GPU. The first five seeds of the
-XES3G5M fold-0 arms and the contextual baselines were trained
-separately.
+map. Each training run uses one NVIDIA RTX~3090 (24\,GB). The ladder
+has $1{,}358$ finished training stamps; recorded wall times imply about
+$980$ GPU-hours on one GPU after imputing unrecorded jobs. The first
+five seeds of the XES3G5M fold-0 arms and the contextual baselines were
+trained separately.
+
+\paragraph{Analysis history}
+Family~C is a retrospective reanalysis of collected ten-seed runs
+under a rule fixed after an earlier interval/seed map
+(Section~\ref{sec:protocol-threshold}). Family~E-follow-up (one row per
+attempt) and the matched-budget warning were locked on
+5~November~2026 before those runs. Seed-level Welch tests of LSTM
+versus attention package effects were added post hoc in revision. The
+learner-clustered interval for the mean-over-seeds difference of those
+effects uses one weight draw shared across encoders, arms, and seeds
+(Table~\ref{tab:lstm-attn-delta} in the Supporting Information).
 
 \subsection{Evaluation protocol}
 \label{sec:clean-protocol}
@@ -553,8 +548,10 @@ The pyKT KC-level export expands a multi-KC question into consecutive
 rows that share timestamp and answer, so many evaluation positions can
 be answered by copying the input label \cite{liu2022pykt}. We mask the
 targets of those repeat rows in our models and in the retrained pyKT
-baselines, use chunked windows of length $L{=}400$, and report test-only
-AUC on the remaining KC-rows. This is not pyKT's question-level
+baselines, use chunked windows of length $L{=}400$, and report
+test-only AUC on the remaining KC-rows of the original test learners
+as a contextual score. Primary credit uses pooled held-out evaluation
+AUC (Section~\ref{sec:protocol-threshold}). This is not pyKT's question-level
 evaluator: KC scores of one attempt are not fused. Scoring every
 exported row instead of the masked remainder raises the tracer's AUC by
 $0.0101$ on fold~0 (\ref{app:protocol-residual}). Chunk-boundary and
@@ -571,396 +568,29 @@ their inherited defaults with $L$ raised to 400 (\ref{app:hparams}).
 AKT and \textit{simpleKT} are also tuned on a grid of $12$
 configurations each (learning rate $\{10^{-3},3{\times}10^{-4}\}$,
 dropout $\{0.05,0.10,0.20\}$, model width $\{128,256\}$), selected on
-seed-42 validation AUC and then trained on the five baseline seeds; the
+seed-42 selection AUC and then trained on the five baseline seeds; the
 inherited rows are kept beside the tuned ones. The tracer itself is
 retuned on a matched $12$-point grid on the XES3G5M fold-0
 zero-incidence time package (learning rate
 $\{10^{-3},3{\times}10^{-4}\}$, dropout $\{0.1,0.2,0.3\}$, width
-$\{128,256\}$), selected on seed-42 validation AUC and then trained on
+$\{128,256\}$), selected on seed-42 selection AUC and then trained on
 seeds $\{0,17,1234,2024\}$, as fixed in the repository before those
 runs. The selected vector is learning rate $10^{-3}$, dropout $0.3$
 (the grid edge), width $128$; its four-seed test-only mean is
 $0.8304{\pm}0.0002$, against $0.8295{\pm}0.0001$ for the reference
-recipe on five seeds (Table~\ref{tab:auc-xes3g5m}). That lift does not
+training configuration on five seeds (Table~\ref{tab:auc-xes3g5m}). That lift does not
 enter the credit map, and the credit map was not rerun under the
 selected vector.
-The tracer architecture was selected on a validation ablation ladder,
-so the comparison remains contextual. The protocol credits messages
+The tracer architecture was selected on an internal selection split of
+training learners, not on the original validation learners used in
+pooled evaluation AUC, so the comparison remains contextual. The
+protocol credits messages
 inside one backbone; baseline rows locate that backbone and are not
 part of the credit map. DyGKT \cite{dygkt2024}, the nearest
 temporal-graph tracer, stays among the models not run under this
 evaluator in this study; omitting it does not change any credit outcome.
 
-% =============================================================================
-\section{Results}
-\label{sec:eval}
-\label{sec:results}
-% =============================================================================
-
-\subsection{The credit map across settings}
-\label{sec:transfer-ladder}
-\paragraph{RQ2}
-Table~\ref{tab:credit-primary-c} is the main result of this reanalysis:
-the primary family under the pooled held-out evaluation-AUC rule. Of $29$ family~C
-contrasts, three are credited---the zero-incidence time package on
-XES3G5M with the LSTM tracer, on every learner fold---and one is
-unsupported (question--KC incidence on XES3G5M). The other $25$ are
-positive but not credited after Holm adjustment, including every
-ASSISTments package and every aligned-gap contrast. Several ASSISTments
-reference-recipe package means ($+2.46$ to $+2.56\times 10^{-3}$) sit
-near the XES3G5M package means (Table~\ref{tab:credit-primary-c}); they
-are Positive rather than Credited because Holm-adjusted $p_\tau$ stays
-above $\alpha$. With the observed ASSISTments seed SD, a mean near
-$+3.0\times 10^{-3}$ would be needed for credit after Holm over $29$
-contrasts (Table~\ref{tab:credit-primary-mde}), so ``not credited'' here
-is lack of evidence after adjustment, not absence of an effect.
-Relative to the earlier test-only interval rule, two family~C rows
-change, both ASSISTments reference-recipe packages that lose credit
-(Table~\ref{tab:credit-primary-changes}).
-
-The earlier validation-AUC map under the interval and seed rules
-(Fig.~\ref{fig:credit-heatmap-10seed},
-Tables~\ref{tab:credit-transfer-10seed}--\ref{tab:credit-assist-resolution-10seed})
-is retained in \ref{app:ten-seed-stats} as an archived supplement, not
-as the decisions of this paper. That map credited several ASSISTments
-packages by the interval rule and credited Junyi completion-time gaps;
-under the primary rule those Junyi rows are family~D diagnostics, and
-the ASSISTments packages are not credited. A two-sided paired $t$-test
-of $\mu_\Delta{=}0$ with Holm correction over the $68$ validation
-contrasts still rejects $67$ (Table~\ref{tab:holm-all-10seed}):
-positivity is not the issue; the primary rule asks whether the pooled
-held-out evaluation gain clears $\tau$ after multiplicity adjustment.
-
-\input{tables/table_credit_primary_c}
-\input{tables/table_credit_primary_changes}
-\input{tables/table_learner_bootstrap}
-\input{figures/fig_credit_forest}
-
-Learner-clustered 95\% intervals on the same pairs
-(Table~\ref{tab:learner-bootstrap}) sit inside a few ten-thousandths of
-AUC of the seed-level means: the XES3G5M LSTM package on fold~0 is
-$+2.62$ $[+2.47,+2.77]$. Seed SD remains larger than the learner-bootstrap
-SD of the mean. About $4\%$ of scored positions flip the $0.5$ decision
-between the credited package and its no-time control. These quantities
-do not change the credit labels.
-
-\paragraph{XES3G5M, LSTM tracer}
-The time package is credited on every learner fold under the primary
-rule, and the credit rests on the package rung alone
-(Table~\ref{tab:credit-primary-c}). With the map held fixed, the
-aligned gap input is positive against T-zero but not credited
-(means about $+2.0\times 10^{-3}$ evaluation AUC; Holm-adjusted
-$p_\tau$ above $\alpha$). Against T-misaligned, T-shuffled, and
-T-boundary it is likewise positive and not credited (family~E).
-Question--KC incidence is unsupported under family~C. A no-time control
-that allocates the same 256 parameters and multiplies their output by
-zero is also beaten on every seed and is credited under family~E
-(exploratory; not a primary claim), but those weights receive no
-gradient, so that control checks the parameter count only. T-shuffled
-removes within-learner gap structure as well as alignment, and the
-aligned gap beats it by about as much as it beats T-misaligned; a
-stable per-learner gap scale is not required to explain that pattern,
-in line with a lag-1 gap correlation of $0.08$
-(Table~\ref{tab:gap-descriptives}). Of the aligned gap's gain over
-T-zero, the indicator $1[\Delta t{=}0]$ alone accounts for about
-$60\%$ of that paired mean on this export and backbone.
-These are differences between separately trained arms.
-
-\paragraph{XES3G5M, attention encoder}
-No primary-family time message is credited on any of the three folds
-(Table~\ref{tab:credit-primary-c}). Package means on pooled evaluation
-AUC lie between about $+1.7$ and $+2.1\times 10^{-3}$. On fold~0 the
-no-time arm reaches validation AUC $0.824$, close to the LSTM's
-$0.826$, and its seed standard deviation is about twice the LSTM value
-($0.47\times 10^{-3}$ against $0.25\times 10^{-3}$ AUC). The package
-is credited only with the LSTM tracer. That pattern is not a test that
-the LSTM and attention effects differ; a learner bootstrap of
-$\Delta_{\mathrm{LSTM}}-\Delta_{\mathrm{attn}}$ on XES3G5M fold~0 is
-reported in Section~\ref{sec:nov5-followup}.
-
-\paragraph{ASSISTments 2012, attention encoder (exploratory)}
-The same attention encoder under the reference recipe on the
-ASSISTments one-second export is family~E
-(Table~\ref{tab:attn-assist}). Package and aligned-gap means on pooled
-evaluation AUC lie between about $+1.0$ and $+2.1\times 10^{-3}$ across
-three folds; every contrast is positive on most seeds and none is
-credited after Benjamini--Hochberg adjustment over the full family~E.
-The pattern matches the XES3G5M attention rows of family~C: an additive
-time branch helps a little and does not clear $\tau$.
-
-\input{tables/table_attn_assist}
-
-\paragraph{Junyi, attention encoder (exploratory)}
-The same attention encoder on all Junyi learners, with the completion
-gap fed only to the recurrent input, is family~E
-(Table~\ref{tab:attn-junyi}). Package means are $-0.39$, $+0.54$, and
-$-2.08\times 10^{-3}$ on folds~0--2 ($0/10$ seeds at $\tau$); aligned
-history-only gaps against T-zero are $-0.40$, $+0.47$, and $-1.82$.
-Fold~1 is positive, not credited; folds~0 and~2 are unsupported. None
-is credited. The onset rebuild remains family~D, so these rows are the
-attempt-onset attention check on this corpus.
-
-\input{tables/table_attn_junyi}
-
-\paragraph{ASSISTments 2012}
-Under the primary rule, no ASSISTments primary-family contrast is
-credited (Table~\ref{tab:credit-primary-c}). Zero-incidence package
-means on pooled evaluation AUC lie between about $+2.0$ and
-$+2.6\times 10^{-3}$ on the one-second ladders---at the
-threshold---and Holm-adjusted $p_\tau$ stays above $\alpha$. The two
-reference-recipe folds that the earlier interval rule would credit are
-the only family~C rows that change outcome
-(Table~\ref{tab:credit-primary-changes}: mean $+2.56$ and $+2.46$ with
-LCB above $\tau$, labelled Credited by the interval rule and Positive,
-not credited, after Holm). Aligned gaps and incidence
-stay positive, not credited. Early stopping selects a checkpoint from
-epochs 4--8 of~30 under the reference recipe. On the original export,
-with start times at $1{,}000$\,s resolution, the package remains below
-credit under the earlier rules as well
-(Table~\ref{tab:credit-assist-resolution-10seed}); that export is
-family~E. The one-second re-export raises the reference-recipe no-time
-arm from $0.7645$ to $0.7776$ mean validation AUC.
-
-\input{tables/table_credit_assist_resolution_10seed}
-
-\paragraph{Junyi}
-Junyi stores completion times, so a query-side gap includes the time
-spent on the scored item and is unavailable at attempt onset. Those
-contrasts are family~D: means about $+3.4$ to $+4.0\times 10^{-3}$
-pooled evaluation AUC, reported only as leakage diagnostics, never as
-credit (Table~\ref{tab:credit-primary-c} omits them by construction). A
-check fixed in the repository before its runs feeds the gap to the
-recurrent input only (Table~\ref{tab:junyi-history}). On the
-$50{,}000$-learner subsample (fold~0), the history-only package gains
-$+1.94\times 10^{-3}$ over no time ($5/10$ seeds at $\tau$) and the
-history-only gap gains $+1.80$ over T-zero; both are positive on every
-seed and not credited (family~E). On all Junyi learners, history-only
-package means are $+1.46$, $+1.49$, and $+1.38\times 10^{-3}$ on
-folds~0--2 ($0/10$ seeds at $\tau$), and history-only gaps against
-T-zero are $+1.50$, $+1.45$, and $+1.38$; all six contrasts are
-positive on every seed and not credited under Benjamini--Hochberg over
-family~E. The attention-encoder history-only ladder on the same
-all-learner folds is also not credited (Table~\ref{tab:attn-junyi}):
-fold~1 is a small positive, and folds~0 and~2 are unsupported. Without
-the query-side gap, the LSTM history-only Junyi signal is positive on
-every seed and not credited; the attention encoder does not add a
-credited attempt-onset gap on this corpus. The XES3G5M
-history-only package, run on five seeds, is likewise below the primary
-threshold ($+1.93$; Table~\ref{tab:a7-query-dt}). A rebuilt
-attempt-onset gap is blocked by the availability audit of
-Section~\ref{sec:junyi-onset-audit}.
-The same 50k fold-0 corpus configuration, with completion times converted
-to seconds, is the unit check of
-\texttt{docs/preregistration\_primary\_rule.md} Section~8.1
-(Table~\ref{tab:junyi-sec}). Seconds minus microseconds is
-$-0.43$ [$-0.66,-0.21$]$\times 10^{-3}$ on the package and
-$-0.01$ [$-0.25,+0.23$] on T-zero. The T-zero arm is unchanged; the
-package is slightly lower in seconds, so the unit is not a pure bias
-shift on the timed arm. The seconds map remains a family~D
-completion-time diagnostic ($+3.55$ and $+3.27$; $10/10$ seeds at
-$\tau$) and is not credited.
-
-\input{tables/table_junyi_history}
-\input{tables/table_junyi_sec}
-
-\subsection{Reference run on XES3G5M}
-\label{sec:rq1-result}
-\label{sec:time-result}
-\paragraph{Incidence}
-Capacity-matched zeroing of the question--KC incidence gives a mean
-validation difference of $-0.01{\pm}0.33$ (mean ${\pm}$ SD,
-$10^{-3}$) over ten seeds ($0/10$; 95\%
-interval $[{-}0.24,{+}0.23]$). Under the shared-sum fusion of
-Eq.~\eqref{eq:qkc}, the interval bounds the mean incidence contribution
-above by about $+0.2$, so we report a bounded null. Per-seed records
-for the first five seeds are in Table~\ref{tab:qkc-capacity}; all ten
-are in the repository.
-
-\paragraph{What the package contains}
-On the zero-incidence backbone the three separately trained arms give a
-ladder of ten-seed mean validation differences: $+0.70$ from no time to
-T-zero (95\% interval $[{+}0.45,{+}0.94]$), $+1.85$ from T-zero
-to real gaps, and $+2.55$ from no time to real gaps. The first step
-adds a map whose input is zero everywhere, so only its bias and the
-re-optimised network can account for it. These are absolute figures
-from separate arms, not shares of a causal decomposition. T-zero removes
-both the gap distribution and its alignment; T-misaligned keeps each
-learner's gap distribution and breaks the order, and the two means
-differ by about $28\%$. Per-seed values for the first five seeds are in
-Table~\ref{tab:a1-timing}.
-
-\paragraph{Injection site (RQ1)}
-Table~\ref{tab:a7-query-dt} varies where the package enters; this
-diagnostic was run on the five seeds of the earlier map only. Only
-injection into both the LSTM and the next-step query clears $\tau$ on
-those five seeds under the earlier interval rule.
-History-only injection, which uses only gaps already observed, is
-positive on every seed and reaches the threshold on two of five (mean
-$+1.93$); query-only reaches it on none (mean $+0.99$). Both are
-positive, not credited, under the earlier five-seed interval rule. A
-tracer that must score before the learner opens the next item cannot use
-the query-side gap and therefore cannot claim the credited package. A two-bin split of
-$\log(1{+}\Delta t)$ shows gains for short gaps ($\lesssim$18\,min,
-$+2.8$) and long gaps ($+1.9$), with both intervals excluding $0$.
-
-\input{tables/table_a7_query_dt}
-
-\paragraph{Contextual AUC}
-Table~\ref{tab:auc-xes3g5m} locates the tracer. The observed-incidence
-and zero-incidence time packages both reach $0.8295{\pm}0.0001$
-test-only AUC, and the observed-incidence package is
-$0.8295{\pm}0.0004$ across three learner folds
-(Table~\ref{tab:auc-p0-dt-folds}). The gaps from the zero-incidence
-package to GIKT and to the inherited AKT and \textit{simpleKT} rows are
-$+3.7$, $+7.2$, and $+8.1$; a learner-resampled bootstrap on one
-checkpoint pair gives 95\% intervals $[+3.5,+4.3]$, $[+6.8,+7.7]$, and
-$[+8.8,+9.8]$ (\ref{app:bootstrap}). Grid tuning moves
-\textit{simpleKT} from $0.8214$ to $0.8254$, so its gap shrinks to
-$+4.1$; the selected configuration sits at the largest dropout of the
-grid, so a wider search could move it further. The tuned AKT row
-($0.8218$) is within seed noise of the inherited one ($0.8223$), since
-the configuration with the best seed-42 validation AUC did not give a
-better five-seed test mean. GIKT remains the closest baseline. These
-gaps are contextual, not a superiority claim. Calibration is reported
-in \ref{app:calibration}; no reported expected calibration error
-exceeds $0.05$.
-
-\input{tables/table_auc_xes3g5m}
-
-\subsection{Synthetic leakage simulation}
-\label{sec:leak-sim}
-\paragraph{RQ3}
-\paragraph{Design}
-The public corpora have no forum, video, or teacher logs, so the
-cross-modal and intervention-timing classes of
-Table~\ref{tab:leakage-taxonomy} cannot be observed on them. Both were
-simulated on XES3G5M fold~0 with the design fixed in the repository
-before those runs. Each class adds one per-row scalar through one
-$\mathrm{Linear}(1,128)$ branch to the credited zero-incidence package.
-The scalar comes in a leaky form and a clean control, which share the
-branch and the ten seeds of the credit map (five of the earlier map
-plus five locked on 5~November~2026). The cross-modal scalar
-stands in for a content embedding pooled after the cutoff. It is the
-mean correctness of the item over all later interactions in the full
-log, including held-out learners, shrunk toward the training mean with
-ten pseudo-counts, and it enters the next-step query. Its clean control
-uses only earlier interactions of training learners. The
-intervention-timing scalar is a hint flag at step $t$ that enters the
-recurrent input at $t$. In the leaky form it is drawn with probability
-$0.10$ if the response at $t{+}1$ is wrong and $0.03$ if it is right;
-in the clean control it is drawn independently at the same
-training-split rate ($4.4\%$). Neither scalar is evidence about a
-public corpus.
-
-\paragraph{Result}
-The earlier interval and seed rules alone do not catch the leaked hint
-(Table~\ref{tab:leak-simulation}). Over ten paired seeds it raises
-validation AUC by $+5.39$ (95\% interval $[+5.24,+5.54]$) and test-only
-AUC by $+5.25$ (95\% interval $[+5.08,+5.42]$), and every seed clears
-$\tau$, so the leaky arm compared with its clean control would be
-labelled credited under that earlier rule applied to the ten
-differences. That calculation is a family~D diagnostic; it is not the
-primary ten-seed Holm procedure of Section~\ref{sec:protocol-threshold}. The cross-modal scalar adds
-nothing measurable ($-0.07$ validation, $-0.08$ test). A plausible
-reading, which we did not test, is that the item embedding already
-carries item difficulty, so a future item mean adds little; a richer
-content channel could behave differently. The audit statistics separate
-both leaky arms from their clean controls ($1$ against $0$), and under graded
-contamination they grow roughly linearly with the leaky fraction, so
-unlike the membership rate they measure the amount. The selection-after-outcome
-rate is known only because the simulation records how each hint was
-chosen. A data-only check that a real audit could run, the residual
-$y_{t+1}-p_{t+1}$ of the clean-control model, is about $0.19$ lower on
-hinted than on unhinted training positions on every seed: hinted steps
-are followed by more errors than the model expects. A hint chosen
-because the learner was about to fail produces that sign, but so could
-a hint that changes learning, so the check flags a dependence without
-proving leakage.
-
-\input{tables/table_leak_simulation}
-
-\subsection{Junyi attempt-onset availability audit}
-\label{sec:junyi-onset-audit}
-An attempt-onset Junyi gap was admitted to credit only if
-$\mathrm{onset}(t)=\mathrm{time\_done}(t)-\mathrm{duration}(t)$ is
-available when item $t$ opens (repository note; Data Availability
-Statement). The duration field $\texttt{time\_taken}$ is present on
-$99.996\%$ of training rows, so the rebuild was launched. A CPU check
-fixed before it ran then tested whether that onset is a real start time
-or a post-response construct.
-
-On learner fold~0 training rows, the single-feature AUC of the onset
-gap for correctness is $0.545$, while the completion-time gap (family~D)
-has AUC $0.335$. The fixed L1 rule
-($|A_{\mathrm{onset}}-0.5|>|A_{\mathrm{done}}-0.5|$) therefore does not
-fire. L2 does: among scored rows with $\texttt{count\_attempts}>1$,
-$60.5\%$ have a rebuilt onset before the previous completion of the
-same learner, against $3.0\%$ among single-attempt rows (margin
-$57$ points; threshold $10$). Multi-attempt rows are almost always
-first-response errors ($46$ correct out of $2.47$ million), so an onset
-that moves with retries is not a valid attempt-onset feature for credit:
-it fails the availability audit and is treated as a leakage diagnostic.
-Zero onset
-gaps are likewise concentrated on retries ($28.6\%$ against $0.7\%$).
-Gains of about $+65\times 10^{-3}$ validation AUC on the finished onset
-seeds are therefore treated as leakage. Every Junyi onset contrast
-leaves family~C and is reported in family~D; further onset experiments
-were discontinued after the audit, and history-only arms are used for
-the availability check (\ref{app:junyi-onset}).
-
-\subsection{Messages not credited under the configurations tested}
-\label{sec:below-rule}
-Table~\ref{tab:negative-knowledge} lists messages that do not clear
-$\tau$ in the runs available. Teacher grouping on the $1{,}000$\,s
-ASSISTments~2012 export is a near-null over five seeds (mean $+0.25$;
-95\% interval $[{-}0.63,{+}1.12]$). Per-concept exponential forgetting,
-$\exp(-\mathrm{softplus}(\theta_c)\cdot\mathrm{gap})$, loses to the
-linear package on every seed (mean $-2.52$). Hypergraph convolution
-on multi-KC hyperedges, hint-item session hyperedges, a full Q-matrix,
-and a Junyi expert DAG are single-seed diagnostics reported
-descriptively only.
-Intervals for the XES3G5M reference rows are in
-Table~\ref{tab:attribution-summary}.
-
-\input{tables/table_negative_knowledge}
-
-\subsection{Locked follow-up analyses (5~November~2026)}
-\label{sec:nov5-followup}
-A dated repository note locks three follow-up analyses that were not
-used to choose $\tau$ or the primary rule. They do not enter family~C.
-
-\paragraph{Matched-budget warning.}
-After the scored item has opened, flag the $k\%$ of held-out positions
-with the lowest predicted correctness and compare the credited
-XES3G5M fold-0 LSTM time package with its no-time control at the same
-$k$ (Table~\ref{tab:alert-budget}). At $k{=}1\%$ the package yields
-$15{,}471$ true and $931$ false alerts over $3{,}011$ learners versus
-$15{,}364$, $1{,}038$, and $3{,}051$ without time (means over ten seeds);
-the same pattern holds at $5\%$ and $10\%$. This panel asks whether a tutor
-acting on the same alert budget would warn different learners, not
-whether the package is credited.
-
-\paragraph{LSTM versus attention.}
-A learner bootstrap of the difference of package effects,
-$\Delta_{\mathrm{LSTM}}-\Delta_{\mathrm{attn}}$ on $5{,}420$ shared held-out
-learners, is $+0.94\times 10^{-3}$ AUC (95\% percentile interval
-$[+0.82,+1.07]$; Table~\ref{tab:lstm-attn-delta}). Family~E; not a
-family~C credit.
-
-\paragraph{Time versus record structure.}
-Three arms on one row per attempt (no time branch; boundary indicator
-with the 256-parameter branch; aligned $\log(1{+}\Delta t)$ with the
-same branch) are Table~\ref{tab:attempt-threeway}. All three contrasts
-are positive and not credited: package versus no time
-$+1.87$ [$+1.50$] ($4/10$), T-boundary versus no time
-$+1.35$ [$+1.02$] ($1/10$), and package versus T-boundary
-$+0.52$ [$+0.21$] ($0/10$) in $10^{-3}$ AUC. None clears $\tau$ after BH.
-That comparison is the confirmatory test of whether the KC-expanded
-$\approx 60\%$ boundary share survives when each attempt is one row.
-
-\input{tables/table_alert_budget}
-\input{tables/table_lstm_attn_delta}
-\input{tables/table_attempt_threeway}
+\input{sections/results}
 
 % =============================================================================
 \section{Discussion}
@@ -976,7 +606,7 @@ the Junyi audits (Table~\ref{tab:junyi-history},
 Section~\ref{sec:junyi-onset-audit}).
 
 First, the rung matters. On XES3G5M the time message is credited only
-as a package. Holding the map fixed and replacing the gap leaves a gain
+as a package. Retraining with the projection architecture retained and replacing the gap leaves a gain
 that is real on every seed and not credited after adjustment (means
 near $\tau$), and a map fed only zeros already accounts for $+0.70$. A
 package-level ablation, which is how most auxiliary components are
@@ -989,43 +619,29 @@ operating threshold (Table~\ref{tab:credit-primary-tau}).
 Second, credit decisions differ by setting, but effect sizes need not.
 Under the primary rule the same message is credited as a package on
 XES3G5M with the LSTM on all three learner folds, and on no
-primary-family ASSISTments or attention-encoder contrast. Those two
-labels are not a test that the LSTM and attention effects differ.
+primary-family ASSISTments or attention-encoder contrast. On XES3G5M
+the package effect is larger with the LSTM than with the attention
+encoder ($+0.94$ $[{+}0.79,{+}1.11]\times 10^{-3}$ AUC;
+Section~\ref{sec:encoder-split}); we do not test the difference
+between ASSISTments and XES3G5M.
 Compare estimates, not labels alone: XES3G5M package means are about
 $+2.6$ to $+2.9\times 10^{-3}$ with seed SD near $0.28\times 10^{-3}$,
-while ASSISTments reference-recipe packages are about $+2.5$ with seed
-SD near $0.7\times 10^{-3}$ (Table~\ref{tab:credit-primary-c}). The C/P
-difference reflects that variance and Holm over $29$ contrasts more than
-a demonstrated setting$\times$effect interaction
-(Tables~\ref{tab:credit-primary-mde},~\ref{tab:credit-primary-var}). An
-exploratory attention package on the ASSISTments one-second export
-(Table~\ref{tab:attn-assist}) stays in the same
-positive-not-credited band as the XES3G5M attention rows.
+while ASSISTments reference-configuration packages are about $+2.5$
+with seed SD near $0.7\times 10^{-3}$
+(Table~\ref{tab:credit-primary-c}). The C/P difference reflects that
+variance and Holm over $29$ contrasts more than a demonstrated
+setting$\times$effect interaction
+(Tables~\ref{tab:credit-primary-mde},~\ref{tab:credit-primary-var}).
 Junyi completion-time and onset gaps are family~D; history-only Junyi
-is exploratory and not credited on the LSTM, and on the attention
-encoder it is unsupported on two of three folds
-(Table~\ref{tab:attn-junyi}). This agrees with the observation that
-the leading KT model family depends on the dataset and on how much
-temporal information matters \cite{gervet2020deepkt}. The gap
-descriptives in Table~\ref{tab:gap-descriptives} show where the gap
-carries the most signal. Scored alone, $\log(1{+}\Delta t)$ separates
-correct from incorrect responses far more on Junyi (AUC $0.335$, that
-is $0.665$ with the sign reversed) than on XES3G5M ($0.468$) or the
-one-second ASSISTments export ($0.458$). Much of that separation is
-expected, because the Junyi completion gap includes the time spent on
-the scored item; the history-only check shows the attempt-onset signal
-is smaller and not credited. On the $1{,}000$\,s export the gap AUC is
-$0.492$ and the package is not credited. Neither descriptive explains
-the attention results, since those comparisons hold the corpus fixed; a
-recurrent state may use an additive gap input more readily than
-attention does. The ladder records these credit-label differences; it
+is not credited. The ladder records these credit-label differences; it
 does not identify their cause.
 
-Third, preprocessing is part of the setting. The two ASSISTments
+Third, preprocessing is part of the setting. So is the row grain:
+KC-expanded rows versus one row per attempt. The two ASSISTments
 exports have the same rows and learners and differ only in timestamp
 resolution. On the $1{,}000$\,s export and on the one-second re-export,
 the package is not credited under the primary rule; the re-export
-still raises the no-time arm by about $0.013$ in validation AUC. Coarse
+still raises the no-time arm by about $0.013$ in selection AUC. Coarse
 timestamps remove most within-session gaps and reorder rows inside each
 window, so a time message evaluated on such an export is evaluated on a
 different signal. What a timestamp marks matters as much as its
@@ -1076,7 +692,7 @@ results suggest five practices.
   \item Declare the rung and the control before the run; if only a
   package control is available, report the credit as a package credit
   and the parameter count with it.
-  \item Report outcomes per corpus, backbone, recipe, and learner fold,
+  \item Report outcomes per corpus, backbone, training configuration, and learner fold,
   and treat a credited label on one setting as a hypothesis on the next;
   similar mean gains can receive different labels under family-wise
   adjustment.
@@ -1084,7 +700,9 @@ results suggest five practices.
   export before evaluating a time message: the smallest positive gap,
   the share of zero gaps, and whether a timestamp marks the start or the
   completion of an attempt. If it marks completion, rerun the credit
-  with the gap in the recurrent history only.
+  with the gap in the recurrent history only. If a package is credited
+  on KC-expanded rows, check whether that credit survives one row per
+  attempt.
   \item Keep positive-not-credited results in the record, and report
   the earlier interval/seed outcomes beside the primary ones when they
   disagree, since near $\tau$ the operating rule can change a cell
@@ -1098,17 +716,17 @@ results suggest five practices.
   \item \textbf{Folds and rules.} Every setting is run on three learner
   folds except the $1{,}000$\,s ASSISTments export, which is a fold-0
   sensitivity check. On XES3G5M with the LSTM and on ASSISTments under
-  the reference recipe, folds~1 and~2 repeat only the package and the
+  the reference training configuration, folds~1 and~2 repeat only the package and the
   aligned gap against T-zero. The primary rule, families, and pooled
   held-out evaluation-AUC metric were fixed in the repository after the
   ten-seed runs existed; that note re-analyses those runs and says so
   (Data Availability Statement). The threshold $\tau$ remains an
   operating choice, and several package means sit near it
   (\ref{app:ten-seed-stats}). Two family~C ASSISTments rows change
-  relative to the earlier test-interval rule
-  (Table~\ref{tab:credit-primary-changes}). Credit labels are decisions
-  under that rule; we do not report a formal setting$\times$effect
-  interaction test.
+  relative to the earlier interval rule on the same pooled field
+  (Table~\ref{tab:credit-primary-changes} in the Supporting Information). Credit labels are decisions
+  under that rule; we do not test the difference between ASSISTments
+  and XES3G5M.
   \item \textbf{Selection versus evaluation.} Checkpoints are chosen on
   an internal selection split carved from training learners; primary
   outcomes use pooled held-out evaluation AUC on the union of the fold's
@@ -1117,24 +735,32 @@ results suggest five practices.
   bootstrap of every family~C pair is in
   Table~\ref{tab:learner-bootstrap} (full 29 rows in
   \ref{app:bootstrap}); those intervals do not decide credit. The
-  earlier validation-AUC interval/seed map is in
-  \ref{app:ten-seed-stats}.
+  earlier selection-AUC interval/seed map is in
+  \ref{app:ten-seed-stats}. Original validation learners enter primary
+  AUC only as part of the held-out union; they were not used to choose
+  the tracer architecture or $\tau$. The operating threshold $\tau$
+  was set at about half the gap to the closest contextual baseline on
+  test-only AUC (Table~\ref{tab:auc-xes3g5m}), which is a limited
+  dependence on original-test learners.
   \item \textbf{Time versus boundary.} Zero gaps also mark later
   KC-rows of one attempt and learner starts, so the credited package
   is attempt-context timing and boundary information, not a pure
   elapsed-time effect. The indicator $1[\Delta t{=}0]$ alone accounts
-  for about $60\%$ of the aligned-gap mean over T-zero on this XES3G5M
-  export; that share is descriptive for the KC-expanded rows used here.
+  for about $60\%$ of the aligned-gap mean over T-zero on the
+  KC-expanded XES3G5M rows used here. With one row per attempt the
+  package is positive and not credited
+  ($+1.87$ [$+1.50$], $4/10$); the boundary-only package recovers
+  about $72\%$ of that gain over the no-branch model, including
+  shared-branch and re-optimisation effects, and the residual
+  package-versus-boundary contrast is $+0.52\times 10^{-3}$
+  (Section~\ref{sec:nov5-followup}; fold~0 only).
   The XES3G5M schema has no end time, and a tracer that scores before
   the learner opens the next item must drop the query-side gap; the
   credited package is therefore not a claim about next-item selection
-  (Table~\ref{tab:availability}). A confirmatory three-arm comparison
-  on one row per attempt, with matched parameter count on the two
-  branched arms, is reported in Section~\ref{sec:nov5-followup}: all
-  three contrasts are positive and not credited.
+  (Table~\ref{tab:availability}).
   \item \textbf{Timestamp handling.} The ASSISTments~2012 map uses a
-  one-second re-export of the pairwise-audit corpus, whose reused
-  pairwise results were computed on the $1{,}000$\,s export; the
+  one-second re-export of the processed corpus; reused pairwise graph
+  diagnostics on that corpus were computed on the $1{,}000$\,s export; the
   teacher-grouping diagnostic was also run on the $1{,}000$\,s export.
   Junyi stores completion times, so its query-side gap includes the
   time spent on the scored item and is not available at attempt
@@ -1159,12 +785,14 @@ results suggest five practices.
   (Section~\ref{sec:baselines-reuse}); that configuration was not rerun
   through the ladder, so credit under it remains untested.
   \item \textbf{Second encoder.} The attention encoder is a swap inside
-  the tracer under the LSTM recipe, not simpleKT or AKT as published.
+  the tracer under the LSTM training configuration, not simpleKT or AKT
+  as published.
   On XES3G5M it is in family~C; on ASSISTments it is exploratory under
-  the same recipe (Table~\ref{tab:attn-assist}). Its larger seed
+  the same configuration (Table~\ref{tab:attn-assist}). Its larger seed
   variance may reflect less tuning; both outcomes are statements about
-  this configuration. A credit on the LSTM package and a non-credit on
-  the attention package is not a test that the two effects differ.
+  this configuration. On XES3G5M the package effect is larger with the
+  LSTM ($+0.94$ $[{+}0.79,{+}1.11]\times 10^{-3}$ AUC;
+  Section~\ref{sec:encoder-split}).
   \item \textbf{Fusion and forms.} The incidence null is for the shared
   $W$ of Eq.~\eqref{eq:qkc}; richer fusion, gating, or untied maps were
   not run. One exponential decay form was tested; power-law decay,
@@ -1193,40 +821,24 @@ We propose a credit protocol for validating auxiliary knowledge in
 knowledge tracing: train-only construction, membership and availability
 audits, a declared control rung, ten paired seeds, and three outcomes
 under a one-sided primary rule on pooled held-out evaluation AUC, with
-Holm control of family-wise error in family~C and Benjamini--Hochberg
-control of false-discovery rate in family~E. The family~C map is a
-reanalysis of collected ten-seed runs under a rule fixed after an
-earlier interval/seed map was known; it is not a confirmatory test on
-unused data. In that family, only the full time package on XES3G5M with
-a recurrent tracer is credited, on all three learner folds. The aligned
-gap input---the elapsed-time variable alone, with the map held
-fixed---stays positive and is not credited after Holm adjustment. That
-package credit is for attempt-onset scoring with a query-side gap, not
-for choosing the next item before it opens. No primary ASSISTments or
-attention-encoder contrast is credited; a credit on one encoder and a
-non-credit on the other is not a test that the two effects differ.
-Junyi completion-time and onset gaps are diagnostics only; converting
-those gaps to seconds leaves the T-zero arm unchanged and does not
-credit the package. History-only
-Junyi is exploratory and not credited (LSTM positive on every seed;
-attention unsupported on two of three folds), so no attempt-onset gap
-input is credited on any corpus. Question--concept incidence is not credited on
-XES3G5M. An indicator-only input accounts for about $60\%$ of the
-aligned-gap mean on the KC-expanded XES3G5M export used here, and an
-ASSISTments export with $1{,}000$\,s timestamps does not credit the
-package, so the export is part of the setting. Credit labels can differ
-across settings even when package means are similar; a single map would
-still misstate at least the rung or the Junyi availability case. In an
-illustrative simulation a leaked hint gains $+5.25\times 10^{-3}$
-test AUC over ten paired seeds and would be labelled credited under
-the earlier interval/seed rules; that calculation is family~D, not the
-primary ten-seed Holm rule, and the leak is flagged only by an audit that
-records how each hint was chosen, so provenance must be logged and
-audited before credit is assessed. Follow-up runs locked on
-5~November~2026 (one-row-per-attempt time versus boundary; matched-budget
-warnings; ten-seed leak-sim) are reported in
-Section~\ref{sec:nov5-followup} and Table~\ref{tab:leak-simulation};
-they do not enter family~C.
+Holm control in family~C and Benjamini--Hochberg control in family~E.
+The family~C map re-analyses collected ten-seed runs under a rule
+fixed after an earlier interval/seed map was known. In that family,
+only the full time package on XES3G5M with a recurrent tracer is
+credited, on all three learner folds, and only on KC-expanded rows.
+The aligned gap input stays positive and is not credited after Holm
+adjustment. With one row per attempt the package is positive and not
+credited. That package credit is for attempt-onset scoring with a
+query-side gap, not for choosing the next item before it opens. No
+primary ASSISTments or attention-encoder contrast is credited. On
+XES3G5M the package effect is larger with the LSTM than with the
+attention encoder; we do not test the difference between corpora.
+Junyi completion-time and onset gaps are diagnostics only;
+history-only Junyi is exploratory and not credited, so no
+attempt-onset gap input is credited on any corpus. An illustrative
+leaked hint would be labelled credited under the earlier
+interval/seed rules and is flagged only by a provenance audit.
+Follow-up runs locked on 5~November~2026 do not enter family~C.
 
 \section*{CRediT authorship contribution statement}
 \textbf{Tuan Dao Minh:} Methodology, Software, Validation, Formal analysis,
@@ -1268,11 +880,12 @@ and edited the content as needed and take full responsibility for the
 content of the published article.
 
 \section*{Data Availability Statement}
+\begin{sloppypar}
 Code, run lists, per-seed comparison files, and the scripts that
 recompute every credit outcome are at
 \url{https://github.com/edu-risk-lab/DH2A-KT}. The manuscript state for
-this submission is tag \texttt{es-submit-2026-11-02}; a Zenodo version
-DOI for that tag will be recorded here after deposit. Repository notes
+this submission will be tagged \texttt{es-submit-2026-11-24} at
+deposit. Repository notes
 that fix the primary rule, families, compute grids, and Junyi onset
 checks, together with a table-to-script map, are indexed in
 \texttt{docs/preregistration\_index.md} (older
@@ -1285,21 +898,23 @@ The primary rule
 was fixed after the ten-seed runs existed and re-analyses them; the
 ten-seed design itself was first committed as \texttt{99521c6}. Primary
 outcomes are in \texttt{results/tables/credit\_primary\_test.json}
-(Table~\ref{tab:credit-primary-c}; family sizes C~$=$~$29$, E~$=$~$52$,
-D~$=$~$16$). Earlier manuscript states are
-archived at \url{https://doi.org/10.5281/zenodo.23558062}
+(Table~\ref{tab:credit-primary-c}; family sizes C~$=$~$29$, E~$=$~$56$,
+D~$=$~$16$). Earlier manuscript states are archived at
+doi:\texttt{10.5281/zenodo.23558062}
 (tag \texttt{es-submit-2026-10-22b}),
-\url{https://doi.org/10.5281/zenodo.23521413}
+doi:\texttt{10.5281/zenodo.23521413}
 (tag \texttt{es-submit-2026-10-21}),
-\url{https://doi.org/10.5281/zenodo.23219471}
+doi:\texttt{10.5281/zenodo.23219471}
 (tag \texttt{es-submit-2026-10-08b}), and
-\url{https://doi.org/10.5281/zenodo.22676635}. The reused
+doi:\texttt{10.5281/zenodo.22676635}. The reused
 train-only construction and baselines are pinned at commit
-\texttt{5e3d6a0} of the pairwise audit repository \cite{daominh2026p0}.
+\texttt{5e3d6a0} of
+\url{https://github.com/edu-risk-lab/leakage-controlled-kt-audit}.
 XES3G5M, ASSISTments~2012, and Junyi are public. FoundationalASSIST
 \cite{foundationalassist2026} must be obtained from Hugging Face under
 its Responsible Use Guidelines and cannot be redistributed by the
 authors.
+\end{sloppypar}
 
 \FloatBarrier
 

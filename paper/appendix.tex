@@ -58,6 +58,9 @@ Checks, and Family-Wise Decisions''}
 \noindent Table, figure, and section numbers without a letter refer to
 the main document. Reference numbers in this file refer to its own
 list at the end, not to the list of the main document.
+In this file, ``validation AUC'' and $\Delta\mathrm{val}$ denote
+selection AUC on the internal split
+(Section~\ref{sec:prelim} of the main text).
 
 \FloatBarrier
 \appendix
@@ -82,7 +85,7 @@ in Table~\ref{tab:attribution-summary}.
 The main credit decisions use the primary rule on pooled held-out
 evaluation AUC (Section~\ref{sec:protocol-threshold},
 Table~\ref{tab:credit-primary-c}). This appendix first adds primary-rule
-supplements, then archives the earlier operating rules---validation AUC
+supplements, then archives the earlier operating rules---selection AUC
 with a two-sided 95\% interval bound and an every-seed
 threshold---which are \emph{not} the credit decisions of this paper.
 
@@ -93,16 +96,19 @@ Table~\ref{tab:credit-primary-mde} gives a conservative Bonferroni
 first-step sensitivity calculation under family~C Holm ($m{=}29$).
 Table~\ref{tab:credit-primary-tau} recounts family~C outcomes at
 neighbouring $\tau$.
+Figure~\ref{fig:credit-forest} plots the $29$ family~C contrasts under
+the primary rule (unadjusted 95\% intervals).
 
 \input{tables/table_credit_primary_var}
 \input{tables/table_credit_primary_mde}
 \input{tables/table_credit_primary_tau}
+\input{figures/fig_credit_forest}
 \FloatBarrier
 
-\subsection{Archived earlier validation and test-interval maps}
+\subsection{Archived earlier selection-AUC and test-interval maps}
 Fig.~\ref{fig:credit-heatmap-10seed} and
 Tables~\ref{tab:credit-transfer-10seed}--\ref{tab:credit-transfer-10seed-b}
-are the full validation-AUC credit map under the earlier interval and
+are the full selection-AUC credit map under the earlier interval and
 seed rules. Junyi completion-time rows that appear as ``Credited'' there
 are family~D under the primary rule
 (Section~\ref{sec:protocol-threshold}) and receive no credit in this
@@ -116,7 +122,7 @@ Table~\ref{tab:holm-all-10seed} gives a two-sided paired $t$-test of
 $\mu_\Delta{=}0$ for every contrast of that archived map, with
 Holm--Bonferroni correction over all $68$. Holm here is not a credit
 rule. Table~\ref{tab:threshold-all-10seed} recounts the earlier
-interval/seed outcomes at five thresholds on validation AUC.
+interval/seed outcomes at five thresholds on selection AUC.
 
 \input{tables/table_holm_all_contrasts_10seed}
 \input{tables/table_threshold_all_corpora_10seed}
@@ -126,6 +132,32 @@ Table~\ref{tab:credit-test-10seed} repeats that earlier map on
 test-only AUC under the interval and seed rules (not the primary rule).
 
 \input{tables/table_credit_test_10seed}
+\FloatBarrier
+
+\subsection{Exploratory and locked follow-up tables}
+\label{app:exploratory-tables}
+Tables~\ref{tab:attn-assist}--\ref{tab:attn-junyi} are family~E
+attention ladders. Table~\ref{tab:credit-assist-resolution-10seed} is
+the $1{,}000$\,s ASSISTments export (family~E).
+Table~\ref{tab:junyi-sec} is the Junyi seconds unit check.
+Table~\ref{tab:a7-query-dt} is an archived five-seed injection-site
+map. Tables~\ref{tab:alert-budget} and~\ref{tab:lstm-attn-delta} are
+locked 5~November~2026 follow-ups that do not enter family~C.
+Table~\ref{tab:credit-primary-changes} lists the two family~C rows whose
+primary-rule label differs from the earlier interval rule on the same
+pooled field.
+Table~\ref{tab:negative-knowledge} lists messages that do not clear
+$\tau$ in the configurations run.
+
+\input{tables/table_attn_assist}
+\input{tables/table_attn_junyi}
+\input{tables/table_credit_assist_resolution_10seed}
+\input{tables/table_junyi_sec}
+\input{tables/table_a7_query_dt}
+\input{tables/table_alert_budget}
+\input{tables/table_lstm_attn_delta}
+\input{tables/table_credit_primary_changes}
+\input{tables/table_negative_knowledge}
 \FloatBarrier
 
 \section{The earlier five-seed map}
@@ -140,7 +172,7 @@ outcomes are comparable with each other and not with the ten-seed
 seed-rule outcomes.
 
 Against this map, two interval outcomes of the ten-seed map change,
-both on ASSISTments~2012 under the reference recipe: the fold-0
+both on ASSISTments~2012 under the reference training configuration: the fold-0
 observed-incidence package and the fold-1 zero-incidence package move
 from consistent-positive to credited, and no interval credit is lost.
 Under the seed rule the fold-0 zero-incidence package of that ladder
@@ -218,8 +250,8 @@ on the public corpora; session and hint hyperedges are built on
 FoundationalASSIST only (\ref{app:foundational-assist}).
 
 \begin{table}[tbp]
-\caption{Leakage taxonomy (extends the pairwise taxonomy of
-\cite{daominh2026p0}): three hyperedge-level classes and one
+\caption{Leakage taxonomy: three hyperedge-level classes beyond a
+pairwise projection, and one
 timestamp-semantics class. AUC, area under the receiver operating
 characteristic curve, in units of $10^{-3}$.}
 \label{tab:leakage-taxonomy}
@@ -379,7 +411,7 @@ ECE exceeds $0.05$.
 A graph-only diagnostic encoder (chain hyperedges, no question LSTM
 path; Table~\ref{tab:aliases}) exists so that a destruction check is
 interpretable: mean test AUC $0.7516{\pm}0.0015$ against reused GKT
-$0.8336{\pm}0.0010$ under the pairwise audit's GKT budget ($L{=}200$;
+$0.8336{\pm}0.0010$ under the reused GKT training budget ($L{=}200$;
 Table~\ref{tab:auc-xes3g5m-v2}). That gap mixes encoder, budget, and
 protocol and is not an isolated architecture cost.
 
@@ -434,9 +466,10 @@ tracer reaches fold~0 AUC $0.720$ with concept groups alone under that
 hyperedge budget ($n{=}298{,}500$ predictions); adding up to 20{,}000
 multi-concept session hyperedges raises it to $0.722$. A separate
 single-seed diagnostic on the same corpus that starts from a stronger
-concept-group baseline reports validation AUC about $0.808$
-(Table~\ref{tab:negative-knowledge}); the two numbers are different
-configurations, not a contradiction. Neither shift is a hypergraph-AUC
+concept-group baseline reports selection AUC about $0.808$
+(Table~\ref{tab:negative-knowledge}); $0.720$ uses $n{=}298{,}500$
+predictions under the hyperedge budget above, whereas $0.808$ is the
+concept-group-only run in that table. Neither shift is a hypergraph-AUC
 claim: the isolated hint-item hyperedge arm stays near the control in
 Table~\ref{tab:negative-knowledge}. On this corpus query-only
 $\Delta t$ keeps most of the gain of the package ($+0.01471$ against no

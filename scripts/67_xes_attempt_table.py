@@ -122,11 +122,11 @@ def main() -> int:
 
     tex = [
         r"\begin{table}[tbp]",
-        r"\caption{Confirmatory time-versus-boundary comparison on XES3G5M fold~0",
+        r"\caption{Locked follow-up time-versus-boundary comparison on XES3G5M fold~0",
         r"with one row per attempt (docs/preregistration\_2026-11-05.md",
-        r"Section~6). LSTM reference recipe, ten seeds, pooled held-out",
-        r"evaluation AUC, $\tau{=}{+}2.0\times 10^{-3}$, family~E (BH over these",
-        r"three contrasts). The two branched arms share 256 time-map parameters.",
+        r"Section~6). LSTM reference training configuration, ten seeds, pooled held-out",
+        r"evaluation AUC, $\tau{=}{+}2.0\times 10^{-3}$, family~E-follow-up (BH over these",
+        r"three contrasts; not in the Data Availability family~E). The two branched arms share 256 time-map parameters.",
         r"Not added to the 29 family~C rows"
         + (" (pending until the \\texttt{xes-attempt} runs exist)." if pending else ".")
         + "}",
