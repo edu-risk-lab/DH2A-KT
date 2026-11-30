@@ -1,11 +1,13 @@
 \begin{table}[tbp]
 \caption{Matched-budget warning on XES3G5M fold~0 held-out positions
+after the scored item has opened
 (docs/preregistration\_2026-11-05.md Section~4). Flag the $k\%$ of
-positions with the lowest predicted correctness after the scored item
-has opened. True alerts~=~flagged and incorrect; false alerts~=~flagged
-and correct; learners~=~distinct held-out learners with at least one
-flag. Mean over 10 seeds of the LSTM time package versus no-time.
-Family~E; does not decide credit.}
+positions with the lowest predicted correctness. True alerts~=~flagged
+and incorrect; false alerts~=~flagged and correct; learners~=~distinct
+held-out learners with at least one flag. At $k{=}1\%$ the package
+adds about $107$ true alerts among about $16{,}402$ flags and covers
+$3{,}011$ learners rather than $3{,}051$. Mean over 10 seeds of the
+LSTM time package versus no-time. Family~E; does not decide credit.}
 \label{tab:alert-budget}
 \centering
 \footnotesize

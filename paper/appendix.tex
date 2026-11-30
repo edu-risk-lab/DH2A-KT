@@ -94,14 +94,13 @@ Table~\ref{tab:credit-primary-var} reports fold-level variance
 components for family~C contrasts run on three folds.
 Table~\ref{tab:credit-primary-mde} gives a conservative Bonferroni
 first-step sensitivity calculation under family~C Holm ($m{=}29$).
-Table~\ref{tab:credit-primary-tau} recounts family~C outcomes at
-neighbouring $\tau$.
+Table~\ref{tab:credit-primary-tau} in the main text recounts family~C
+outcomes at neighbouring $\tau$.
 Figure~\ref{fig:credit-forest} plots the $29$ family~C contrasts under
 the primary rule (unadjusted 95\% intervals).
 
 \input{tables/table_credit_primary_var}
 \input{tables/table_credit_primary_mde}
-\input{tables/table_credit_primary_tau}
 \input{figures/fig_credit_forest}
 \FloatBarrier
 
@@ -129,9 +128,15 @@ interval/seed outcomes at five thresholds on selection AUC.
 \FloatBarrier
 
 Table~\ref{tab:credit-test-10seed} repeats that earlier map on
-test-only AUC under the interval and seed rules (not the primary rule).
+pooled held-out evaluation AUC (\texttt{dh2\_kt\_auc}), not
+original-test-only AUC, under the interval and seed rules (not the
+primary rule). Table~\ref{tab:assist-metric-audit} lists field names,
+scored-position counts, learner counts, and per-seed deltas for the
+three ASSISTments package rows whose rounded mean and LCB match
+Table~\ref{tab:credit-primary-c}.
 
 \input{tables/table_credit_test_10seed}
+\input{tables/table_assist_metric_audit}
 \FloatBarrier
 
 \subsection{Exploratory and locked follow-up tables}
@@ -141,8 +146,9 @@ attention ladders. Table~\ref{tab:credit-assist-resolution-10seed} is
 the $1{,}000$\,s ASSISTments export (family~E).
 Table~\ref{tab:junyi-sec} is the Junyi seconds unit check.
 Table~\ref{tab:a7-query-dt} is an archived five-seed injection-site
-map. Tables~\ref{tab:alert-budget} and~\ref{tab:lstm-attn-delta} are
-locked 5~November~2026 follow-ups that do not enter family~C.
+map. Table~\ref{tab:alert-budget} is in the main Results.
+Table~\ref{tab:lstm-attn-delta} is a locked 5~November~2026 follow-up
+that does not enter family~C.
 Table~\ref{tab:credit-primary-changes} lists the two family~C rows whose
 primary-rule label differs from the earlier interval rule on the same
 pooled field.
@@ -154,7 +160,6 @@ $\tau$ in the configurations run.
 \input{tables/table_credit_assist_resolution_10seed}
 \input{tables/table_junyi_sec}
 \input{tables/table_a7_query_dt}
-\input{tables/table_alert_budget}
 \input{tables/table_lstm_attn_delta}
 \input{tables/table_credit_primary_changes}
 \input{tables/table_negative_knowledge}

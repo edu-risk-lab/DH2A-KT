@@ -37,17 +37,36 @@ archived validation contrasts (Table~\ref{tab:holm-all-10seed}).
 
 \input{tables/table_credit_primary_c}
 
+Those credit counts are for the retrospective rule at
+$\tau{=}{+}2.0\times 10^{-3}$ AUC. Table~\ref{tab:credit-primary-tau}
+recounts family~C at neighbouring thresholds: $10/29$ credited at
+$1.5\times 10^{-3}$, $3/29$ at the operating $\tau$, and $1/29$ at
+$2.5\times 10^{-3}$. Three ASSISTments package rows match rounded
+mean and LCB in an archived appendix table because that table uses
+the same \texttt{dh2\_kt\_auc} field, not original-test-only AUC
+(Table~\ref{tab:assist-metric-audit} in the Supporting Information).
+
+\input{tables/table_credit_primary_tau}
+
 On XES3G5M with the LSTM, credit rests on the package rung alone.
 Retraining with the projection architecture retained, the aligned gap
 against T-zero is positive and not credited (means about
-$+2.0\times 10^{-3}$; Holm-adjusted $p_\tau$ above $\alpha$). Against
-T-misaligned, T-shuffled, and T-boundary it is likewise positive and
-not credited (family~E). A no-time control that allocates the same
-$256$ parameters and multiplies their output by zero is beaten on every
-seed (family~E; exploratory), but those weights receive no gradient.
-T-shuffled removes within-learner gap structure as well as alignment;
-the aligned gap beats it by about as much as it beats T-misaligned,
-in line with a lag-1 gap correlation of $0.08$
+$+2.0\times 10^{-3}$; Holm-adjusted $p_\tau$ above $\alpha$). T-zero
+keeps the declared linear map and its 256 parameters, but every gap
+input is $0$, so the weight matrix receives no gradient from the gap
+and only the bias (and the rest of the network) can adapt. Beside
+T-zero, T-misaligned (gaps permuted within each learner, same
+architecture) is a family~E contrast on the same pooled field: mean
+$+1.52$ [$+1.42$] ($0/10$) in $10^{-3}$ AUC, not credited after
+Benjamini--Hochberg and not in the Holm family of
+Table~\ref{tab:credit-primary-c}. Against T-shuffled and T-boundary
+the aligned gap is likewise positive and not credited (family~E). A
+no-time control that allocates the same $256$ parameters and
+multiplies their output by zero is beaten on every seed (family~E;
+exploratory), but those weights receive no gradient. T-shuffled
+removes within-learner gap structure as well as alignment; the
+aligned gap beats it by about as much as it beats T-misaligned, in
+line with a lag-1 gap correlation of $0.08$
 (Table~\ref{tab:gap-descriptives}). Of the aligned gap's gain over
 T-zero, the zero-gap indicator $1[\Delta t{=}0]$ accounts for about
 $60\%$ of that paired mean on this export. These are differences
@@ -62,7 +81,8 @@ separately trained arms give selection-AUC steps of $+0.70$ from no
 time to T-zero (95\% interval $[{+}0.45,{+}0.94]$), $+1.85$ from T-zero
 to real gaps, and $+2.55$ from no time to real gaps. The first step
 adds a map whose input is zero everywhere, so only its bias and the
-re-optimised network can account for it.
+re-optimised network can account for it; the declared weight matrix
+is present but receives no gap gradient.
 
 Only injection into both the LSTM and the next-step query cleared
 $\tau$ on the five-seed archived map
@@ -75,12 +95,15 @@ therefore cannot claim the credited package.
 Table~\ref{tab:auc-xes3g5m} locates the tracer: both time packages
 reach $0.8295{\pm}0.0001$ test-only AUC. Gaps to GIKT and to the
 inherited AKT and \textit{simpleKT} rows are contextual, not a
-superiority claim. At a $1\%$ alert budget the credited fold-0 LSTM
-package yields about $0.7\%$ more true alerts than the no-time control
-(about $107$ extra true alerts among about $16{,}402$ flags; 
-Table~\ref{tab:alert-budget} in the Supporting Information). That
-change is descriptive and is not a learning-outcome gain.
+superiority claim. At a $1\%$ alert budget, after the scored item has
+opened, the credited fold-0 LSTM package yields about $107$ extra
+true alerts among about $16{,}402$ flags and flags $3{,}011$ learners
+rather than $3{,}051$
+(Table~\ref{tab:alert-budget}; about $0.7\%$ more true alerts than
+the no-time control). That change is descriptive and is not a
+learning-outcome gain.
 
+\input{tables/table_alert_budget}
 \input{tables/table_auc_xes3g5m}
 
 \subsection{Encoder, corpus, and learner split}
@@ -153,11 +176,17 @@ branch; aligned $\log(1{+}\Delta t)$ with the same branch) are
 Table~\ref{tab:attempt-threeway}. All three contrasts are positive and
 not credited: package versus no time $+1.87$ [$+1.50$] ($4/10$),
 T-boundary versus no time $+1.35$ [$+1.02$] ($1/10$), and package
-versus T-boundary $+0.52$ [$+0.21$] ($0/10$) in $10^{-3}$ AUC. On the
-attempt-level export, the boundary-only package recovered approximately
-$72\%$ of the full package's AUC improvement over the model without the
-branch. This descriptive ratio includes the shared branch and
-re-optimisation effects.
+versus T-boundary $+0.52$ [$+0.21$] ($0/10$) in $10^{-3}$ AUC. The
+KC-expanded fold-0 package mean is $+2.62\times 10^{-3}$
+(Table~\ref{tab:credit-primary-c}); the attempt-level package mean is
+$+1.87\times 10^{-3}$. The $0.75\times 10^{-3}$ difference is not a
+paired comparison on the same attempts, learners, and seeds: the two
+runs differ in the unit of the $L{=}400$ history window (KC-rows versus
+attempts) and in the multiplicity adjustment (Holm over $29$ versus BH
+over three). On the attempt-level export, the boundary-only package
+recovered approximately $72\%$ of the full package's AUC improvement
+over the model without the branch. This descriptive ratio includes the
+shared branch and re-optimisation effects.
 
 \input{tables/table_attempt_threeway}
 

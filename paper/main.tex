@@ -84,7 +84,8 @@ membership and input availability, compares each component with a
 declared control, and assigns one of three outcomes from ten paired
 seeds on pooled held-out evaluation AUC, family-wise adjusted.
 We apply it to one elapsed-time component on three corpora, two encoders, and
-three learner folds, as a reanalysis of collected ten-seed runs. In the primary family,
+three learner folds, as a retrospective reanalysis of collected ten-seed
+runs at $\tau{=}{+}2.0\times 10^{-3}$ AUC. In the primary family,
 only the full time package on XES3G5M with a recurrent tracer is
 credited, and only on rows expanded to one per knowledge component; the aligned gap input stays
 positive and is not credited. With one row per attempt the package is
@@ -753,7 +754,10 @@ results suggest five practices.
   about $72\%$ of that gain over the no-branch model, including
   shared-branch and re-optimisation effects, and the residual
   package-versus-boundary contrast is $+0.52\times 10^{-3}$
-  (Section~\ref{sec:nov5-followup}; fold~0 only).
+  (Section~\ref{sec:nov5-followup}; fold~0 only). The
+  $0.75\times 10^{-3}$ gap from the KC-expanded fold-0 package mean
+  ($+2.62\times 10^{-3}$) is not a paired test on the same attempts,
+  learners, and seeds.
   The XES3G5M schema has no end time, and a tracer that scores before
   the learner opens the next item must drop the query-side gap; the
   credited package is therefore not a claim about next-item selection

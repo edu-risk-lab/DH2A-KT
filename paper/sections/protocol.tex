@@ -24,9 +24,12 @@ Each contrast is placed on one rung before it is run
   input is replaced. For the gap this means T-zero (every gap set to
   $0$) and T-misaligned (gaps permuted within each learner), with
   T-shuffled (gaps permuted across learners) and T-boundary (only
-  $1[\Delta t{=}0]$) as diagnostic variants. This is the
-  strongest available control for an input, because the control arm
-  keeps a map that receives gradient.
+  $1[\Delta t{=}0]$) as diagnostic variants. T-zero retains the
+  declared architecture and parameter count; because the input is
+  identically zero, the gap map's weight matrix receives no gradient
+  and only its bias (and the rest of the network) can adapt.
+  T-misaligned keeps a gradient through those weights because the
+  permuted gaps are not zero.
   \item \textbf{(iii) Package.} The component is added together with
   its maps, and the number of added parameters is recorded. A pass here
   credits the package, not its input. The linear
@@ -49,7 +52,8 @@ Rung & Designated control & What it isolates \\
 (i)~Capacity-matched message & Observed vs.\ zero Q$\leftarrow$KC
 incidence, same maps & Incidence content on a fixed fusion \\
 (ii)~Architecture-matched input & Real vs.\ zeroed or permuted gaps,
-same maps & The aligned gap input, not extra parameters \\
+same declared maps & The aligned gap input, not extra parameters
+(T-zero: no gradient through $W$) \\
 (iii)~Package & Time branch vs.\ no time branch (256 added
 parameters) & The timing package as a whole \\
 \bottomrule
@@ -72,12 +76,16 @@ choose $\tau$ or the rule.
   \item \textbf{Family C (primary analysis family).} The primary claims
   of this paper under attempt-onset inputs: zero-incidence package
   versus no time; aligned gap versus T-zero; and capacity-matched
-  question--KC incidence, each on the LSTM reference training configuration across
-  corpora and folds where run, plus the same three time and incidence
-  contrasts under the attention encoder on XES3G5M (second encoder, same
-  corpus). Size: $29$ contrasts after Junyi attempt-onset inputs that
-  fail the availability audit were moved to family~D
-  (Section~\ref{sec:junyi-onset-audit}).
+  question--KC incidence where that contrast was run. Those three
+  contrasts are family~C on the LSTM reference training configuration
+  across corpora and folds where run. On the attention encoder on
+  XES3G5M (second encoder, same corpus) only the two time contrasts
+  were run---package versus no time, and aligned gap versus
+  T-zero---on each of three learner folds; question--KC incidence was
+  not run on that encoder. Holm is over the $29$ published family~C
+  rows of Table~\ref{tab:credit-primary-c}. Size: $29$ contrasts after
+  Junyi attempt-onset inputs that fail the availability audit were
+  moved to family~D (Section~\ref{sec:junyi-onset-audit}).
   \item \textbf{Family E (exploratory).} Secondary or sensitivity
   contrasts: history-only Junyi gaps on the $50{,}000$-learner subsample
   (folds~0--2) and on all-learner folds~0--2 (LSTM and attention encoder);

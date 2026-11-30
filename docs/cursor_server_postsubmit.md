@@ -1,6 +1,6 @@
 # Cursor on GPU server — post-submit queue
 
-**Current job (25 Nov 2026):** recompute the paired LSTM−attention learner CI. Follow [`cursor_server_lstm_attn_ci_2026-11-25.md`](cursor_server_lstm_attn_ci_2026-11-25.md) first. Do not train new ladder groups for that job.
+**Current job (30 Nov 2026):** compare the fold-0 LSTM package on KC-expanded versus attempt rows using the same attempts, learners, and seeds. Follow [`cursor_server_attempt_grain_2026-11-30.md`](cursor_server_attempt_grain_2026-11-30.md). The LSTM−attention learner CI job is done (`d20e3bd`). Do not train new ladder groups for this job unless a named checkpoint is missing.
 
 Pull `main`, then run only the jobs below. Do **not** invent new groups or change τ / families. Manuscript edits stay on the author laptop; server work is stamps + allowlisted CSVs.
 
