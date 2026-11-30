@@ -176,19 +176,27 @@ branch; aligned $\log(1{+}\Delta t)$ with the same branch) are
 Table~\ref{tab:attempt-threeway}. All three contrasts are positive and
 not credited: package versus no time $+1.87$ [$+1.50$] ($4/10$),
 T-boundary versus no time $+1.35$ [$+1.02$] ($1/10$), and package
-versus T-boundary $+0.52$ [$+0.21$] ($0/10$) in $10^{-3}$ AUC. The
-KC-expanded fold-0 package mean is $+2.62\times 10^{-3}$
-(Table~\ref{tab:credit-primary-c}); the attempt-level package mean is
-$+1.87\times 10^{-3}$. The $0.75\times 10^{-3}$ difference is not a
-paired comparison on the same attempts, learners, and seeds: the two
-runs differ in the unit of the $L{=}400$ history window (KC-rows versus
-attempts) and in the multiplicity adjustment (Holm over $29$ versus BH
-over three). On the attempt-level export, the boundary-only package
-recovered approximately $72\%$ of the full package's AUC improvement
-over the model without the branch. This descriptive ratio includes the
-shared branch and re-optimisation effects.
+versus T-boundary $+0.52$ [$+0.21$] ($0/10$) in $10^{-3}$ AUC. On the
+attempt-level export, the boundary-only package recovered approximately
+$72\%$ of the full package's AUC improvement over the model without the
+branch. This descriptive ratio includes the shared branch and
+re-optimisation effects.
 
 \input{tables/table_attempt_threeway}
+
+Collapsing the KC-expanded fold-0 dumps onto the same
+$(user, item, timestamp)$ key, then intersecting with the
+attempt-trained scored attempts, leaves $1{,}634{,}013$ attempts and
+$5{,}420$ learners on every seed (Table~\ref{tab:attempt-grain-compare};
+family~E-follow-up, not Holm). The collapsed KC-trained package effect
+is $+2.61$ [$+2.48$] $\times 10^{-3}$ AUC, against
+$+1.87$ [$+1.49$] for the attempt-trained package on that
+intersection. The paired-by-seed difference is $+0.74$ [$+0.33$].
+$L{=}400$ still counts KC-rows in one training and attempts in the
+other; the comparison is on the evaluation grain, not a claim that the
+two histories are the same.
+
+\input{tables/table_attempt_grain_compare}
 
 \subsection{Availability and provenance}
 \label{sec:leak-sim}
