@@ -3,15 +3,18 @@ message: >-
   If you use this software, please cite the version DOI of the snapshot you
   used (and the Expert Systems manuscript once a DOI is assigned).
 type: software
-title: "Validating Auxiliary Knowledge in Knowledge Tracing: A Credit Protocol and Its Dependence on Setting"
+title: "What Earns the Gain? Controlled Attribution and Decision Reliability for Auxiliary Knowledge in Knowledge Tracing"
 abstract: >-
   Companion code for the Expert Systems manuscript. The pipeline builds
   auxiliary knowledge from training learners only, audits membership
-  leakage, compares each knowledge message with a declared control, and
-  assigns one of three outcomes from ten paired seeds under an interval
-  rule and a seed rule. It is not a new knowledge-tracing predictor.
-  Pairwise train-only graph construction is reused from
-  edu-risk-lab/leakage-controlled-kt-audit at commit 5e3d6a0.
+  leakage and input availability, retrains each knowledge message against
+  declared controls on ten paired seeds, and decides credit with a
+  one-sided test against a smallest effect of interest under family-wise
+  adjustment. It also recomputes a descriptive decomposition of the timing
+  gain and the comparison of decision rules
+  (scripts/v2_decomposition_agreement.py). It is not a new
+  knowledge-tracing predictor. Pairwise train-only graph construction is
+  reused from edu-risk-lab/leakage-controlled-kt-audit at commit 5e3d6a0.
 authors:
   - family-names: Dao Minh
     given-names: Tuan
@@ -39,7 +42,7 @@ authors:
     affiliation: Vietnam National University
 repository-code: https://github.com/edu-risk-lab/DH2A-KT
 url: https://github.com/edu-risk-lab/DH2A-KT
-doi: 10.5281/zenodo.23558062
+doi: 10.5281/zenodo.24757878
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23558062
@@ -60,8 +63,8 @@ identifiers:
     value: 10.5281/zenodo.22676634
     description: All versions (concept DOI)
 license: MIT
-version: es-submit-2026-10-22b
-date-released: "2026-10-22"
+version: es-submit-2026-12-03b
+date-released: "2026-12-03"
 keywords:
   - knowledge tracing
   - knowledge validation

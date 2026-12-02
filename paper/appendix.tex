@@ -33,9 +33,9 @@
 \renewcommand{\floatpagefraction}{0.75}
 \makeatletter
 \let\dh@origtable\table
-\renewcommand{\table}[1][]{\dh@origtable[!htbp]}
+\renewcommand{\table}[1][]{\dh@origtable[H]}
 \let\dh@origfigure\figure
-\renewcommand{\figure}[1][]{\dh@origfigure[!htbp]}
+\renewcommand{\figure}[1][]{\dh@origfigure[H]}
 \makeatother
 % Elsevier-like float spacing (review 12pt, one column). Avoid [!t],
 % which ignores \topfraction and leaves near-empty pages.
@@ -55,6 +55,8 @@
 \setcounter{totalnumber}{6}
 \setlength{\emergencystretch}{3em}
 
+\raggedbottom
+\renewcommand{\bibfont}{\small}
 \begin{document}
 
 \begin{center}
@@ -119,19 +121,11 @@ are family~D under the primary rule
 (Section~\ref{M-sec:protocol-threshold}) and receive no credit in this
 paper.
 
-\input{figures/fig_credit_heatmap_10seed}
-\input{tables/table_credit_transfer_10seed}
-\FloatBarrier
-
 Table~\ref{tab:holm-all-10seed} gives a two-sided paired $t$-test of
 $\mu_\Delta{=}0$ for every contrast of that archived map, with
 Holm--Bonferroni correction over all $68$. Holm here is not a credit
 rule. Table~\ref{tab:threshold-all-10seed} recounts the earlier
 interval/seed outcomes at five thresholds on selection AUC.
-
-\input{tables/table_holm_all_contrasts_10seed}
-\input{tables/table_threshold_all_corpora_10seed}
-\FloatBarrier
 
 Table~\ref{tab:credit-test-10seed} repeats that earlier map on
 pooled held-out evaluation AUC (\texttt{dh2\_kt\_auc}), not
@@ -140,6 +134,16 @@ primary rule). Table~\ref{tab:assist-metric-audit} lists field names,
 scored-position counts, learner counts, and per-seed deltas for the
 three ASSISTments package rows whose rounded mean and LCB match
 Table~\ref{M-tab:credit-primary-c}.
+
+\input{figures/fig_credit_heatmap_10seed}
+\input{tables/table_credit_transfer_10seed}
+\FloatBarrier
+
+
+\input{tables/table_holm_all_contrasts_10seed}
+\input{tables/table_threshold_all_corpora_10seed}
+\FloatBarrier
+
 
 \input{tables/table_credit_test_10seed}
 \input{tables/table_assist_metric_audit}

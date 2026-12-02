@@ -28,7 +28,7 @@ The main text is about 9,000 words including abstract, tables, captions, and ref
 
 **Related manuscript.** A companion manuscript by the same authors on train-only graph construction and pairwise leakage diagnostics is in preparation for submission to the Journal of Educational Data Mining. This submission reuses its public construction code (commit `5e3d6a0`) and does not depend on reading that manuscript.
 
-**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research received no specific grant. The authors declare no competing interests. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT (tag `es-submit-2026-12-03`, DOI **[ZENODO DOI]**).
+**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research received no specific grant. The authors declare no competing interests. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT (tag `es-submit-2026-12-03`, DOI 10.5281/zenodo.24757878).
 
 Sincerely,
 
