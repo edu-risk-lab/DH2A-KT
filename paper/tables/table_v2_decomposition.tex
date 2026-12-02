@@ -1,0 +1,33 @@
+% v2: computed from results/tables/credit_primary_test.json (KC-expanded rows)
+% and results/tables/dh2_kt_ladder_xes-attempt_*_vs_p0.csv (one row per attempt).
+% Shares are means of per-seed ratios with two-sided 95% t intervals (df = 9).
+\begin{table}[tbp]
+\caption{What the elapsed-time package gain consists of, on XES3G5M
+fold~0 (LSTM tracer, zero incidence, ten paired seeds, pooled held-out
+evaluation AUC). Each step is the paired difference between two
+separately trained arms along the path of Eq.~\eqref{eq:decomp}: NT, no
+time branch; T0, the map fed zeros (T-zero); TB, the map fed only
+$1[\Delta t{=}0]$ (T-boundary); RG, real gaps. The steps sum to the
+package gain on every seed. $\Delta$ in $10^{-3}$ AUC with two-sided
+95\% $t$ intervals; the share is the mean over seeds of step/package.
+With one row per attempt no T0 arm was trained, so the added branch
+and the boundary indicator are reported together.}
+\label{tab:decomposition}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Rows & Step & Arms & $\Delta$ [95\% CI] & Share [95\% CI] \\
+\midrule
+KC-expanded & Added branch, zero input & T0$-$NT & $+0.64$ [$+0.42$, $+0.86$] & 24\% [16, 32] \\
+ & Boundary indicator & TB$-$T0 & $+0.99$ [$+0.78$, $+1.20$] & 38\% [29, 47] \\
+ & Elapsed-time content & RG$-$TB & $+0.99$ [$+0.86$, $+1.11$] & 38\% [33, 43] \\
+ & Package & RG$-$NT & $+2.62$ [$+2.48$, $+2.75$] & 100\% \\
+\midrule
+One per & Branch and boundary & TB$-$NT & $+1.35$ [$+1.02$, $+1.69$] & 73\% [58, 89] \\
+attempt & Elapsed-time content & RG$-$TB & $+0.52$ [$+0.21$, $+0.83$] & 27\% [11, 42] \\
+ & Package & RG$-$NT & $+1.87$ [$+1.50$, $+2.25$] & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,31 @@
+% v2: computed from the per-seed deltas in results/tables/credit_primary_test.json (family C).
+\begin{table}[tbp]
+\caption{How many of the $29$ primary contrasts each decision rule
+would credit. Single-run rows give the expected number of contrasts
+that one randomly chosen seed would credit (sum over contrasts of the
+share of the ten seeds that meet the condition). Ten-seed rows use all
+ten paired differences; the interval rule asks that the lower end of
+the unadjusted two-sided 95\% interval reach $\tau$; the primary rule
+is the one-sided test of $H_0{:}\,\mu\le\tau$ with Holm adjustment
+(Section~\ref{sec:protocol-threshold}). Positive after Holm counts
+contrasts whose adjusted test of $H_0{:}\,\mu\le 0$ rejects.
+$\tau{=}{+}2.0\times 10^{-3}$ pooled held-out evaluation AUC.}
+\label{tab:agreement}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Decision rule & Packages & Aligned gaps & Incidence & All \\
+ & ($n{=}12$) & ($n{=}12$) & ($n{=}5$) & ($n{=}29$) \\
+\midrule
+Single run, $\Delta>0$ & 12.0 & 12.0 & 4.5 & 28.5 \\
+Single run, $\Delta\ge\tau$ & 8.1 & 4.1 & 0.7 & 12.9 \\
+Ten seeds, every seed $\ge\tau$ & 3 & 0 & 0 & 3 \\
+Ten seeds, interval rule & 5 & 0 & 0 & 5 \\
+Ten seeds, primary rule (credited) & 3 & 0 & 0 & 3 \\
+\midrule
+Ten seeds, positive after Holm & 12 & 12 & 4 & 28 \\
+\bottomrule
+\end{tabular}
+\end{table}

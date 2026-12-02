@@ -4,6 +4,7 @@
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
+\usepackage{algorithm}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
@@ -11,12 +12,19 @@
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{float}
-\usepackage{algorithm}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,fit,positioning,backgrounds}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-\externaldocument{main}
+\externaldocument[M-]{main}
+% Shared table files refer to main-text labels without the M- prefix;
+% fall back to the prefixed label when the local one does not exist.
+\makeatletter
+\AtBeginDocument{%
+  \let\dh@origref\ref
+  \renewcommand{\ref}[1]{\@ifundefined{r@#1}{\dh@origref{M-#1}}{\dh@origref{#1}}}%
+}
+\makeatother
 \usepackage{xurl}
 \usepackage{placeins}
 \renewcommand{\topfraction}{0.95}
@@ -50,9 +58,9 @@
 \begin{document}
 
 \begin{center}
-{\large\bfseries Appendices to ``Validating Auxiliary Knowledge in
-Knowledge Tracing: A Credit Protocol with Controls, Availability
-Checks, and Family-Wise Decisions''}
+{\large\bfseries Supporting Information for ``What Earns the Gain?
+Controlled Attribution and Decision Reliability for Auxiliary
+Knowledge in Knowledge Tracing''}
 \end{center}
 
 \noindent Table, figure, and section numbers without a letter refer to
@@ -60,11 +68,10 @@ the main document. Reference numbers in this file refer to its own
 list at the end, not to the list of the main document.
 In this file, ``validation AUC'' and $\Delta\mathrm{val}$ denote
 selection AUC on the internal split
-(Section~\ref{sec:prelim} of the main text).
+(Section~\ref{M-sec:prelim} of the main text).
 
 \FloatBarrier
 \appendix
-\renewcommand{\thealgorithm}{\Alph{section}.\arabic{algorithm}}
 
 \FloatBarrier
 \section{Names, aliases, and the reference decision list}
@@ -73,7 +80,7 @@ Table~\ref{tab:aliases} maps the arm names of the paper to
 implementation aliases in the training logs.
 Table~\ref{tab:module-hypothesis} states the hypothesis each module
 tests. Current primary XES3G5M outcomes are in
-Table~\ref{tab:credit-primary-c}; the archived earlier-rule map starts
+Table~\ref{M-tab:credit-primary-c}; the archived earlier-rule map starts
 in Table~\ref{tab:credit-transfer-10seed}, and five-seed intervals are
 in Table~\ref{tab:attribution-summary}.
 
@@ -83,8 +90,8 @@ in Table~\ref{tab:attribution-summary}.
 \section{Primary-rule supplements and archived earlier maps}
 \label{app:ten-seed-stats}
 The main credit decisions use the primary rule on pooled held-out
-evaluation AUC (Section~\ref{sec:protocol-threshold},
-Table~\ref{tab:credit-primary-c}). This appendix first adds primary-rule
+evaluation AUC (Section~\ref{M-sec:protocol-threshold},
+Table~\ref{M-tab:credit-primary-c}). This appendix first adds primary-rule
 supplements, then archives the earlier operating rules---selection AUC
 with a two-sided 95\% interval bound and an every-seed
 threshold---which are \emph{not} the credit decisions of this paper.
@@ -94,14 +101,13 @@ Table~\ref{tab:credit-primary-var} reports fold-level variance
 components for family~C contrasts run on three folds.
 Table~\ref{tab:credit-primary-mde} gives a conservative Bonferroni
 first-step sensitivity calculation under family~C Holm ($m{=}29$).
-Table~\ref{tab:credit-primary-tau} in the main text recounts family~C
+Table~\ref{tab:credit-primary-tau} (\ref{app:moved}) recounts family~C
 outcomes at neighbouring $\tau$.
-Figure~\ref{fig:credit-forest} plots the $29$ family~C contrasts under
+Figure~\ref{M-fig:credit-forest} of the main text plots the $29$ family~C contrasts under
 the primary rule (unadjusted 95\% intervals).
 
 \input{tables/table_credit_primary_var}
 \input{tables/table_credit_primary_mde}
-\input{figures/fig_credit_forest}
 \FloatBarrier
 
 \subsection{Archived earlier selection-AUC and test-interval maps}
@@ -110,7 +116,7 @@ Tables~\ref{tab:credit-transfer-10seed}--\ref{tab:credit-transfer-10seed-b}
 are the full selection-AUC credit map under the earlier interval and
 seed rules. Junyi completion-time rows that appear as ``Credited'' there
 are family~D under the primary rule
-(Section~\ref{sec:protocol-threshold}) and receive no credit in this
+(Section~\ref{M-sec:protocol-threshold}) and receive no credit in this
 paper.
 
 \input{figures/fig_credit_heatmap_10seed}
@@ -133,7 +139,7 @@ original-test-only AUC, under the interval and seed rules (not the
 primary rule). Table~\ref{tab:assist-metric-audit} lists field names,
 scored-position counts, learner counts, and per-seed deltas for the
 three ASSISTments package rows whose rounded mean and LCB match
-Table~\ref{tab:credit-primary-c}.
+Table~\ref{M-tab:credit-primary-c}.
 
 \input{tables/table_credit_test_10seed}
 \input{tables/table_assist_metric_audit}
@@ -146,7 +152,7 @@ attention ladders. Table~\ref{tab:credit-assist-resolution-10seed} is
 the $1{,}000$\,s ASSISTments export (family~E).
 Table~\ref{tab:junyi-sec} is the Junyi seconds unit check.
 Table~\ref{tab:a7-query-dt} is an archived five-seed injection-site
-map. Table~\ref{tab:alert-budget} is in the main Results.
+map. Table~\ref{tab:alert-budget} is in \ref{app:moved}.
 Table~\ref{tab:lstm-attn-delta} is a locked 5~November~2026 follow-up
 that does not enter family~C.
 Table~\ref{tab:attempt-grain-compare} is in the main Results.
@@ -277,18 +283,18 @@ rate (XES3G5M fold~0: $0$; Table~\ref{tab:leakage-measured}) \\
 Cross-modal & A forum or video embedding pooled over content timestamped
 after the prediction cutoff & No forum or video logs on the corpora
 used; simulated with a post-cutoff item statistic, post-cutoff support
-share $1$ against $0$ (Table~\ref{tab:leak-simulation}) \\
+share $1$ against $0$ (Table~\ref{M-tab:leak-simulation}) \\
 Intervention-timing & A teacher or hint hyperedge whose content was
 chosen using knowledge of the student's later correctness & Not
 observable for teachers; hint members on FoundationalASSIST use
 train-only session construction (group-membership leak $0$); simulated
 with an outcome-dependent hint flag, selection-after-outcome rate $1$
-against $0$ (Table~\ref{tab:leak-simulation}) \\
+against $0$ (Table~\ref{M-tab:leak-simulation}) \\
 Timestamp-semantics & A timestamp that marks completion, so a gap fed
 to the next-step query includes the duration of the scored attempt &
 Rerun the credit with the gap in the history only; Junyi
 completion-time package is family~D (no credit); history-only is
-positive, not credited (Table~\ref{tab:junyi-history}) \\
+positive, not credited (Table~\ref{M-tab:junyi-history}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -302,12 +308,14 @@ $\mathrm{onset}(t)=\texttt{time\_done}(t)-\texttt{time\_taken}(t)$ when
 the duration field was present ($99.996\%$ of training rows). The
 repository note admits that rebuild to credit only if it is available
 when item $t$ opens and passes two fixed checks on fold~0 training
-rows: L1 compares single-feature AUCs of the onset and completion gaps
-for correctness; L2 flags the rebuild if the share of rebuilt onsets
+rows: L1 flags the rebuild if the single-feature AUC of the onset gap
+for correctness lies farther from $0.5$ than that of the completion
+gap, $|A_{\mathrm{onset}}-0.5|>|A_{\mathrm{done}}-0.5|$; L2 flags the rebuild if the share of rebuilt onsets
 that precede the previous completion of the same learner is at least
 $10$ points higher on multi-attempt rows than on single-attempt rows.
 
-L1 does not fire (onset-gap AUC $0.545$; completion-gap AUC $0.335$).
+L1 does not fire: the onset-gap AUC is $0.545$ ($|A-0.5|=0.045$) and
+the completion-gap AUC is $0.335$ ($|A-0.5|=0.165$).
 L2 does: $60.5\%$ of multi-attempt scored rows have a rebuilt onset
 before the previous completion, against $3.0\%$ of single-attempt rows.
 Multi-attempt rows are almost always first-response errors, so an onset
@@ -316,7 +324,7 @@ onset contrast is therefore family~D. Package gains of about
 $+65\times 10^{-3}$ validation AUC on finished onset seeds are leakage
 diagnostics only. History-only arms that feed the completion gap to the
 recurrent input alone remain family~E
-(Table~\ref{tab:junyi-history}; Section~\ref{sec:junyi-onset-audit}).
+(Table~\ref{M-tab:junyi-history}; Section~\ref{M-sec:junyi-onset-audit}).
 
 \FloatBarrier
 \section{Evaluation protocol details}
@@ -365,7 +373,7 @@ Table~\ref{tab:learner-bootstrap-all} reports the learner-clustered
 bootstrap of every family~C contrast (same method as
 Table~\ref{tab:learner-bootstrap} in the main text).
 Table~\ref{tab:bootstrap-qkct} is an earlier diagnostic used in
-Section~\ref{sec:time-result}: it resamples 3614 learners that appear
+Section~\ref{M-sec:time-result}: it resamples 3614 learners that appear
 on both sides of each contrast; it does not use the
 $1{,}093{,}718$-row occurrence join, is not event-aligned, and is not a
 five-seed interval.
@@ -484,6 +492,25 @@ answer-viewing flag to the package adds a further $+0.00297$. These are
 single-seed diagnostics.
 
 \input{tables/table_foundational_assist}
+\FloatBarrier
+
+
+\FloatBarrier
+\section{Tables moved from the main text in the restructured version}
+\label{app:moved}
+The restructured main text keeps the tables that answer its three
+research questions. The tables below were part of the main text of the
+earlier version and are kept here unchanged. Families C, E, and D are
+the primary, exploratory, and diagnostic analysis sets of the main text.
+
+\input{tables/table_credit_primary_tau}
+\input{tables/table_learner_bootstrap}
+\input{tables/table_attempt_threeway}
+\input{tables/table_attempt_grain_compare}
+\input{tables/table_availability}
+\input{tables/table_leakage_audit}
+\input{tables/table_auc_xes3g5m}
+\input{tables/table_alert_budget}
 \FloatBarrier
 
 \bibliographystyle{elsarticle-num}

@@ -1,12 +1,10 @@
 # Cover letter — Expert Systems (Wiley)
 
-**Manuscript:** Validating Auxiliary Knowledge in Knowledge Tracing: A Credit Protocol with Controls, Availability Checks, and Family-Wise Decisions
+**Manuscript:** What Earns the Gain? Controlled Attribution and Decision Reliability for Auxiliary Knowledge in Knowledge Tracing
 
-**Running title:** Credit with controls and availability.
+**Running title:** What earns a knowledge-tracing gain?
 
 **Article type:** Original article
-
-**Journal:** Expert Systems (Wiley)
 
 **Corresponding author:** Le Hoang Son, VNU Information Technology Institute, Vietnam National University, Hanoi; sonlh@vnu.edu.vn; ORCID 0000-0001-6356-0046
 
@@ -14,24 +12,26 @@
 
 Dear Editors,
 
-We submit a knowledge-validation paper for knowledge tracing. Knowledge tracing systems are often built by adding auxiliary knowledge (question–concept incidence, concept graphs, response timing) to a sequence model and are judged by one AUC for the whole system. The manuscript proposes a credit protocol that decides which piece of knowledge earned a gain.
+Knowledge tracing systems are extended with auxiliary knowledge, such as response timing or concept structure, and the extension is usually validated by one AUC, often from a single training run. Our manuscript asks what such a gain consists of, how reliable the resulting credit decision is, and whether a decision rule can detect inputs that would not be available when a prediction is made.
 
-The protocol builds auxiliary knowledge from training learners only, audits membership leakage and input availability, compares each message with a designated control, and assigns one of three outcomes from ten paired seeds on pooled held-out evaluation AUC: credited; positive, not credited; or unsupported. The families, primary metric, and decision rule were fixed in the repository for a retrospective reanalysis of already-collected ten-seed runs. The paper does not propose a new state-of-the-art tracer.
+We retrain each component against controls that keep its added capacity while removing its content, on three public corpora, two encoders, three learner splits, and ten paired seeds, and decide credit with a one-sided test against a smallest effect of interest with family-wise adjustment. Three findings follow:
 
-The paper fits Expert Systems as a knowledge-engineering method: it decides which injected auxiliary knowledge may be credited, against a designated control and an availability boundary, rather than ranking tracers by one AUC. The review PDF is a 12-point single-column compile. Appendices are a separate Supporting Information file. An exploratory rating of model-generated explanations is in the repository and is not part of the submitted files.
+- For an elapsed-time input on XES3G5M, a descriptive decomposition along one fixed order of control arms (one learner fold) assigns about 38% (95% interval 33–43%) of the gain to elapsed-time content and the rest to the added branch and to a zero-gap indicator that marks record boundaries. With one record per attempt, the content step is about 27%. These are not causal shares.
+- Across 29 primary contrasts, a single run with the same threshold would credit about 13 and the controlled test 3, all of them the time package with the recurrent tracer on XES3G5M and none an input on its own. This measures how much credit depends on the rule, not how many single-run credits are wrong.
+- On Junyi, gaps between completion timestamps contain the duration of the scored response. Outcome-based tests credit them; only an availability check rejects them.
 
-We apply the protocol to one elapsed-time message on three corpora, two encoders, and three learner folds. In the primary family, only the time package on XES3G5M with a recurrent tracer is credited, and only as a package on KC-expanded rows; the aligned gap is not credited, and with one row per attempt the package is positive and not credited. No primary ASSISTments or attention-encoder contrast is credited. Junyi gaps unavailable at attempt onset are diagnostics, not credit. A leaked hint would be labelled credited under earlier interval/seed rules and is flagged only by a provenance audit. The manuscript states the rule history and reports every contrast whose label changes.
+The paper fits Expert Systems as a validation method for knowledge-engineered tutoring components: it states which control, record structure, and input availability a reported gain rests on before the component is deployed. It does not propose a new tracer. The credit labels are a retrospective reanalysis of collected runs under a rule fixed after an earlier analysis was known; the manuscript states this history and reports every label that changes.
 
-**Prior submission.** This manuscript was submitted to Knowledge-Based Systems and was rejected. The present version is rewritten as a protocol paper: the credit rule, the three outcomes, and the procedure for registering a new message are stated before the tracer. We do not attach the KBS reviews.
+The main text is about 9,000 words including abstract, tables, captions, and references, under the 15,000-word limit. Appendices are provided as a separate Supporting Information file.
 
-**Related manuscript.** A companion manuscript by the same authors is being transferred to the Journal of Educational Data Mining. It audits pairwise train-only graphs. Shared material is the public train-only graph-construction pipeline pinned in the Data Availability Statement (GitHub commit `5e3d6a0`). This submission adds the credit protocol, availability gate, and family-wise decisions. Credit outcomes do not depend on reading that unpublished PDF; we do not attach it.
+**Prior submission.** An earlier version was submitted to Knowledge-Based Systems and was rejected. The present version is restructured around three research questions and adds the decomposition and rule-comparison analyses.
 
-**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The authors have no competing interests to declare. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT. The submission tag `es-submit-2026-11-24` will be created at deposit; archival DOIs for earlier manuscript states are listed in the Data Availability Statement.
+**Related manuscript.** A companion manuscript by the same authors on train-only graph construction and pairwise leakage diagnostics is in preparation for submission to the Journal of Educational Data Mining. This submission reuses its public construction code (commit `5e3d6a0`) and does not depend on reading that manuscript.
 
-Thank you for your consideration.
+**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research received no specific grant. The authors declare no competing interests. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT (tag `es-submit-2026-12-03`, DOI **[ZENODO DOI]**).
 
 Sincerely,
 
-Le Hoang Son  
-Corresponding author  
+Le Hoang Son
+Corresponding author
 sonlh@vnu.edu.vn

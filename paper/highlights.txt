@@ -1,5 +1,5 @@
-A credit protocol validates each auxiliary KT input against a control.
-Ten seeds, three outcomes, pooled held-out AUC; Holm (C) or BH (E).
-XES3G5M LSTM time package credited only on KC-expanded rows.
-With one row per attempt the package is positive, not credited.
-Availability and provenance audits catch leaks the credit rule misses.
+In a descriptive decomposition, elapsed time carries about 38% of a timing gain.
+Added capacity and a record-boundary signal carry the rest of the gain.
+Same threshold: a single run credits ~13 of 29 contrasts; ten seeds credit 3.
+The credited time package does not survive one record per attempt.
+Completion timestamps leak the response; only availability checks catch it.

@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+\caption{Controls used in this paper. Every arm is retrained on the
+same ten paired seeds and learner fold. Rows (i)--(iii) are the
+designated controls of the credit decisions; the last row is the extra
+arm that splits the aligned-gap contrast into a boundary part and a
+content part (Table~\ref{tab:decomposition}).}
+\label{tab:evidence-types}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}
+>{\raggedright\arraybackslash}p{5.3cm}
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+Control & On arm versus control & What the contrast isolates \\
+\midrule
+(i)~Capacity-matched & Observed versus zeroed question--KC incidence,
+same maps & Incidence content on a fixed fusion \\
+(ii)~Architecture-matched (T-zero) & Real gaps versus every gap set to
+$0$, same $\mathrm{Linear}(1,128)$ map & The aligned gap input; the
+zero input gives the map's weights no gradient, so only its bias adapts \\
+(iii)~Package & Time branch versus no time branch (256 added
+parameters) & The timing package as a whole: input, map, and capacity \\
+Boundary split (T-boundary) & The same map fed only $1[\Delta t{=}0]$ &
+Record-boundary information carried by zero gaps \\
+\bottomrule
+\end{tabularx}
+\end{table}
