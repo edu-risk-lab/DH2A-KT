@@ -73,11 +73,11 @@ country={Vietnam}}
 \begin{abstract}
 Knowledge tracing systems are often extended with auxiliary knowledge
 and judged by one area under the receiver operating characteristic
-curve (AUC) from a single training run. We ask what such a gain
-consists of, how much the credit decision depends on the decision rule,
-and whether a rule can detect inputs unavailable at prediction time.
-Each component is retrained against controls that keep its added
-capacity but remove its content, on three public corpora, two
+curve (AUC) from a single training run. We ask how much of such a gain
+remains under controls that keep the added branch, how sensitive credit
+decisions are to the decision rule, and whether outcome-based tests and
+availability checks accept inputs unavailable at prediction time.
+Each component is retrained against such controls on three public corpora, two
 encoders, and three learner splits with ten paired seeds; credit
 requires a one-sided test to show a gain above 0.002 AUC after
 family-wise adjustment, in a retrospective reanalysis. For an
@@ -141,17 +141,15 @@ corpus, or record structure?
 
 We study that question with three research questions.
 \begin{itemize}
-  \item \textbf{RQ1 (anatomy).} How much of an auxiliary-knowledge gain
-  is carried by the knowledge content, rather than by added capacity or
-  by record-structure cues?
-  \item \textbf{RQ2 (decision reliability).} How often would a
-  conventional single-run ablation reach the credit decision of a
-  controlled, multi-seed, multiplicity-adjusted test, and does a
-  credited decision transfer across encoder, corpus, and record
-  structure?
-  \item \textbf{RQ3 (availability).} Can an outcome-based credit rule
-  detect an input that is unavailable at prediction time, or does
-  detection require an availability and provenance check?
+  \item \textbf{RQ1 (decomposition).} How much of the AUC gain from an
+  elapsed-time branch remains as the control moves from no branch to a
+  zero-input branch and to a boundary-only branch?
+  \item \textbf{RQ2 (decision rules).} How sensitive are credit
+  decisions to the decision rule, and how consistently do they hold
+  across encoders, corpora, and record structures?
+  \item \textbf{RQ3 (availability).} Do outcome-based credit tests
+  accept auxiliary inputs that are unavailable at prediction time, and
+  do input-availability checks reject them?
 \end{itemize}
 
 To answer them we retrain each component against designated controls
@@ -507,7 +505,7 @@ $0.8258$ for GIKT and $0.8254$ for grid-tuned simpleKT
 are not a superiority claim and do not enter any credit decision.
 
 % =============================================================================
-\section{RQ1: What the timing gain consists of}
+\section{RQ1: How much of the timing gain remains under stronger controls}
 \label{sec:time-result}
 \label{sec:rq1-result}
 \label{sec:transfer-ladder}
@@ -556,9 +554,13 @@ when it reaches both the recurrent input and the next-step query: fed
 to the history alone the package gains $+1.93$, and to the query alone
 $+0.99$ (five seeds, selection AUC; Table~\ref{SI-tab:a7-query-dt}).
 
-\textbf{Answer to RQ1.} On KC-expanded rows about a quarter of the
-timing gain is added capacity and the record boundary contributes as
-much as elapsed time; elapsed-time content carries $38\%$ of the gain.
+\textbf{Answer to RQ1.} On KC-expanded rows the gain of $+2.62$ against
+no branch falls to $+1.98$ ($76\%$) against a zero-input branch and to
+$+0.99$ ($38\%$) against a boundary-only branch: about a quarter of the
+timing gain is added capacity, the record boundary contributes as much
+as elapsed time, and elapsed-time content carries $38\%$ of the gain.
+With one row per attempt the gain of $+1.87$ against no branch falls to
+$+0.52$ ($27\%$) against a boundary-only branch.
 Three limits apply to these shares. They follow one fixed path through
 separately trained arms, so another order of the arms could split the
 gain differently. With one row per attempt no T-zero arm was trained,
@@ -568,7 +570,7 @@ analyses are on fold~0 only. Within these limits, a package-level
 ablation would have attributed all of the gain to time.
 
 % =============================================================================
-\section{RQ2: How reliable is a credit decision}
+\section{RQ2: Sensitivity and consistency of credit decisions}
 \label{sec:rq2}
 \label{sec:encoder-split}
 % =============================================================================
@@ -650,20 +652,20 @@ $+1.50\times10^{-3}$), positive and not
 credited (Section~\ref{sec:time-result};
 Table~\ref{SI-tab:attempt-threeway}).
 
-\textbf{Answer to RQ2.} The credit decision depends strongly on the
-rule. With the same threshold a single run would credit about $13$ of
+\textbf{Answer to RQ2.} Credit decisions are highly sensitive to the
+decision rule. With the same threshold a single run would credit about $13$ of
 $29$ contrasts in expectation and the controlled test $3$; a single run
 that credits any positive gain would credit nearly all of them, and
 both would often credit the time input on its own. This shows that
 single-run decisions are unstable, not that the additional credits are
 false. The one decision that survives
 ten seeds and adjustment holds across three learner folds but not
-across encoder, corpus, or record structure; of those, only the encoder
+across encoders, corpora, or record structures; of those, only the encoder
 difference is shown to be a difference in effect, and it may reflect
 the untuned attention configuration.
 
 % =============================================================================
-\section{RQ3: Can an outcome-based rule detect unavailable inputs}
+\section{RQ3: Outcome-based tests versus availability checks}
 \label{sec:junyi-onset-audit}
 \label{sec:leak-sim}
 % =============================================================================
@@ -731,10 +733,10 @@ supplies $0.007\%$ of the support (Table~\ref{SI-tab:leakage-measured}). It
 detects contamination but saturates at once; the held-out support
 share measures the amount.
 
-\textbf{Answer to RQ3.} No. Both a real completion-time gap and a
-simulated leaked hint pass outcome-based credit tests with margins
-larger than any legitimate gain in this study. They are rejected only
-by checks on when an input is created and how it was chosen.
+\textbf{Answer to RQ3.} Yes on both counts. Outcome-based credit
+tests accept a real completion-time gap and a simulated leaked hint,
+with margins larger than any legitimate gain in this study; only checks
+on when an input is created and how it was chosen reject them.
 
 % =============================================================================
 \section{Discussion}
@@ -877,8 +879,8 @@ responsibility for the content of the published article.
 \begin{sloppypar}
 Code, run lists, per-seed comparison files, and the scripts that
 recompute every outcome are at
-\url{https://github.com/edu-risk-lab/DH2A-KT}. The manuscript state for
-this submission is tagged \texttt{es-submit-2026-12-03} and archived at
+\url{https://github.com/edu-risk-lab/DH2A-KT}. The code and result files
+for this submission are tagged \texttt{es-submit-2026-12-03} and archived at
 doi:\texttt{10.5281/zenodo.24757878}. Primary outcomes are in
 \texttt{results/tables/credit\_primary\_test.json}; the decomposition
 and rule-comparison tables of this version are recomputed from the

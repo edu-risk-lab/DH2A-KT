@@ -12,7 +12,7 @@
 
 Dear Editors,
 
-Knowledge tracing systems are extended with auxiliary knowledge, such as response timing or concept structure, and the extension is usually validated by one AUC, often from a single training run. Our manuscript asks what such a gain consists of, how reliable the resulting credit decision is, and whether a decision rule can detect inputs that would not be available when a prediction is made.
+Knowledge tracing systems are extended with auxiliary knowledge, such as response timing or concept structure, and the extension is usually validated by one AUC, often from a single training run. Our manuscript asks how much of such a gain remains under controls that keep the added branch, how sensitive credit decisions are to the decision rule, and whether outcome-based tests and availability checks accept inputs that would not be available when a prediction is made.
 
 We retrain each component against controls that keep its added capacity while removing its content, on three public corpora, two encoders, three learner splits, and ten paired seeds, and decide credit with a one-sided test against a smallest effect of interest with family-wise adjustment. Three findings follow:
 
@@ -28,7 +28,7 @@ The main text is about 9,000 words including abstract, tables, captions, and ref
 
 **Related manuscript.** A companion manuscript by the same authors on train-only graph construction and pairwise leakage diagnostics is in preparation for submission to the Journal of Educational Data Mining. This submission reuses its public construction code (commit `5e3d6a0`) and does not depend on reading that manuscript.
 
-**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research received no specific grant. The authors declare no competing interests. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT (tag `es-submit-2026-12-03`, DOI 10.5281/zenodo.24757878).
+**Declarations.** The work has not been published and is not under consideration elsewhere. All authors approve this submission. This research received no specific grant. The authors declare no competing interests. Code and numeric artefacts are at https://github.com/edu-risk-lab/DH2A-KT (code and results tag `es-submit-2026-12-03`, DOI 10.5281/zenodo.24757878).
 
 Sincerely,
 
