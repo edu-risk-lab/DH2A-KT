@@ -404,7 +404,7 @@ not blind to earlier outcomes. Two primary contrasts change label, both
 ASSISTments~2012 packages credited by the earlier interval rule and
 positive, not credited, here (Table~\ref{SI-tab:credit-primary-changes}).
 RQ2 makes this dependence on the rule an object of study rather than a
-hidden choice: Table~\ref{tab:agreement} reports every rule side by
+hidden choice: Figure~\ref{fig:rules} reports every rule side by
 side.
 
 \paragraph{Scope of the tests}
@@ -517,7 +517,7 @@ Unless a unit is given, differences in Sections~\ref{sec:time-result}--\ref{sec:
 are in $10^{-3}$ pooled held-out evaluation AUC. On XES3G5M fold~0 the
 time package raises pooled evaluation AUC by $+2.62\times10^{-3}$ over
 the tracer without it
-(Table~\ref{tab:decomposition}). Splitting that gain along
+(Table~\ref{tab:decomposition}, Figure~\ref{fig:decomposition}). Splitting that gain along
 Eq.~\eqref{eq:decomp} gives three parts of comparable size. Adding the
 branch with an input that is zero everywhere already gives $+0.64$
 ($24\%$ of the package gain): the map's weights receive no gradient, so
@@ -547,6 +547,19 @@ but the two trainings also differ in history length, because a window
 of $400$ KC-rows covers fewer attempts than a window of $400$ attempts.
 
 \input{tables/table_v2_decomposition}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v3_decomposition.pdf}
+\caption{Decomposition of the elapsed-time package gain on XES3G5M
+fold~0 (LSTM tracer, zero incidence, ten paired seeds, pooled held-out
+evaluation AUC). Segments are mean paired steps along NT$\to$T0$\to$TB$\to$RG,
+with the mean share of the package in parentheses; error bars are
+two-sided 95\% $t$ intervals of the package gain; the dashed line is
+$\tau$. With one row per attempt no T0 arm was trained, so the added
+branch and the zero-gap indicator are shown together (hatched). Values
+as in Table~\ref{tab:decomposition}.}
+\label{fig:decomposition}
+\end{figure}
 
 The other controls agree. Against T-misaligned (gaps permuted within
 each learner) and T-shuffled (permuted across learners) the aligned
@@ -585,7 +598,7 @@ ablation would have attributed all of the gain to time.
 % =============================================================================
 
 \subsection{Single-run and controlled decisions}
-Table~\ref{tab:credit-primary-c} and Figure~\ref{fig:credit-forest} give the primary credit map. Of the
+Table~\ref{tab:credit-primary-c} gives the primary credit map, and the lower block of Figure~\ref{fig:availability} shows its intervals. Of the
 $29$ primary contrasts, three are credited, the zero-incidence time
 package on XES3G5M with the LSTM on each learner fold ($+2.62$, $+2.91$,
 $+2.85\times10^{-3}$); one is unsupported (question--KC incidence on
@@ -594,7 +607,7 @@ gap and every ASSISTments package.
 
 \input{tables/table_credit_primary_c}
 
-Table~\ref{tab:agreement} sets that map beside the rules an author
+Figure~\ref{fig:rules} sets that map beside the rules an author
 might apply instead. A single run that credits any positive gain would
 credit $28.5$ of the $29$ contrasts in expectation, because almost every
 seed shows a positive difference. A single run that requires the same
@@ -610,8 +623,20 @@ interval rule credits two more contrasts than the primary rule, both
 ASSISTments packages near the threshold. Positivity is not the issue:
 $28$ of $29$ contrasts are positive after Holm.
 
-\input{tables/table_v2_agreement}
-\input{figures/fig_credit_forest}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v3_rules.pdf}
+\caption{How many of the $29$ primary contrasts each decision rule
+would credit, by contrast type. Single-run bars are expected counts for
+one randomly chosen seed; ten-seed bars use all ten paired differences
+(interval rule: lower end of the unadjusted two-sided 95\% interval at
+least $\tau$; primary rule: one-sided test of $H_0{:}\,\mu\le\tau$ with
+Holm adjustment). The solid line marks all $29$ contrasts; the dotted
+line marks the $28$ whose adjusted test of $H_0{:}\,\mu\le 0$ rejects.
+$\tau{=}{+}2.0\times 10^{-3}$ pooled held-out evaluation AUC. Exact
+counts are in Table~\ref{SI-tab:agreement}.}
+\label{fig:rules}
+\end{figure}
 
 ``Not credited'' here means lack of evidence above $\tau$ after
 adjustment, not absence of an effect. With the seed variability seen
@@ -726,7 +751,11 @@ branch and the ten seeds. The leaked hint raises test-only AUC by
 $+5.25\times10^{-3}$ (95\% interval $[+5.08,+5.42]\times10^{-3}$); its lower
 bound is more than twice $\tau$, so it would meet the earlier interval
 and seed criteria (Table~\ref{tab:leak-simulation}). As a diagnostic
-input it is excluded from the primary credit test. Only the record of how each hint was
+input it is excluded from the primary credit test.
+Figure~\ref{fig:availability} sets both unavailable inputs beside the
+primary contrasts: every Junyi completion-time contrast and the
+simulated hint has a larger mean gain than any available input, so an
+outcome-based test would rank them first. Only the record of how each hint was
 chosen separates the leaky arm from its control. A data-only check, the
 residual $y_{t+1}-p_{t+1}$, is about $0.19$ lower on hinted positions;
 it flags a dependence but cannot tell leakage from a hint that changes
@@ -734,6 +763,21 @@ learning. A cross-modal scalar (a future item mean) adds nothing
 measurable.
 
 \input{tables/table_leak_simulation}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v3_availability.pdf}
+\caption{Paired gains (mean and two-sided 95\% $t$ interval, ten
+seeds) for the $29$ primary contrasts, whose inputs are available at
+prediction time, and for inputs that are not: the $14$ distinct Junyi
+completion-time contrasts (family~D; two query-and-history rows repeat
+fold-0 arms and are drawn once) and the simulated leaked hint
+(Table~\ref{tab:leak-simulation}). Filled blue points are the three
+contrasts credited under the primary rule. The unavailable inputs show
+the largest gains and would meet the earlier outcome-based criterion;
+the primary protocol excludes them at the availability check, before
+any test. Figure~\ref{SI-fig:credit-forest} labels each primary contrast.}
+\label{fig:availability}
+\end{figure}
 
 \textit{Group membership.}
 \label{sec:leakage-ext}
