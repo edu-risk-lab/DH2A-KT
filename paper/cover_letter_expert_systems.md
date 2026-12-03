@@ -16,7 +16,7 @@ Knowledge tracing systems are extended with auxiliary knowledge, such as respons
 
 We retrain each component against controls that keep its added capacity while removing its content, on three public corpora, two encoders, three learner splits, and ten paired seeds, and decide credit with a one-sided test against a smallest effect of interest with family-wise adjustment. Three findings follow:
 
-- For an elapsed-time input on XES3G5M, a descriptive decomposition along one fixed order of control arms (one learner fold) assigns about 38% (95% interval 33–43%) of the gain to elapsed-time content and the rest to the added branch and to a zero-gap indicator that marks record boundaries. With one record per attempt, the content step is about 27%. These are not causal shares.
+- For an elapsed-time input on XES3G5M, a descriptive decomposition along one fixed order of control arms (one learner fold) assigns about 38% (95% interval 33–43%) of the gain to elapsed-time content and the rest to the added branch and to adding a zero-gap indicator (zero gaps occur on 58% of rows, not only at attempt boundaries). With one record per attempt, the content step is about 27%. These are not causal shares.
 - Across 29 primary contrasts, a single run with the same threshold would credit about 13 and the controlled test 3, all of them the time package with the recurrent tracer on XES3G5M and none an input on its own. This measures how much credit depends on the rule, not how many single-run credits are wrong.
 - On Junyi, gaps between completion timestamps contain the duration of the scored response. Outcome-based tests credit them; only an availability check rejects them.
 

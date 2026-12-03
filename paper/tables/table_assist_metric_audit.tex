@@ -4,7 +4,8 @@ coincide in Table~\ref{tab:credit-primary-c} and
 Table~\ref{tab:credit-test-10seed}. Both tables use the CSV field
 \texttt{dh2\_kt\_auc} (pooled held-out evaluation AUC on original
 valid$\cup$test learners). \texttt{val\_auc} is selection AUC on the
-internal split. $n_{\mathrm{pred}}$ is scored positions;
+internal split of training learners; the $n$ values refer to the pooled
+held-out evaluation set only. $n_{\mathrm{pred}}$ is scored positions;
 $n_{\mathrm{learn}}$ is held-out learners from the learner bootstrap.
 Per-seed $\Delta$ in $10^{-3}$ AUC, seeds
 $(0,17,42,1234,2024,7,99,314,2718,3407)$. No original-test-only column
@@ -24,7 +25,7 @@ ASSIST2012 fold 1
     $+1.66$, $+0.31$, $+2.34$, $+2.56$, $+2.71$,
     $+2.06$, $+2.71$, $+2.32$, $+1.10$, $+1.98$ \\
   & \texttt{val\_auc}
-  & $+2.36$ [$+2.02$]; same $n$;
+  & $+2.36$ [$+2.02$]; internal selection split (counts not stored in the run files);
     $+2.10$, $+1.38$, $+2.50$, $+2.59$, $+2.92$,
     $+2.97$, $+2.48$, $+2.56$, $+1.99$, $+2.11$ \\
 \addlinespace
@@ -35,7 +36,7 @@ ASSIST2012 ref.
     $+2.57$, $+2.84$, $+1.60$, $+3.22$, $+1.06$,
     $+1.56$, $+1.91$, $+2.18$, $+3.69$, $+3.28$ \\
   & \texttt{val\_auc}
-  & $+2.41$ [$+2.10$]; same $n$;
+  & $+2.41$ [$+2.10$]; internal selection split (counts not stored in the run files);
     $+2.37$, $+2.60$, $+2.28$, $+2.53$, $+2.59$,
     $+2.05$, $+1.80$, $+3.44$, $+2.38$, $+2.09$ \\
 \addlinespace
@@ -46,7 +47,7 @@ ASSIST2012 ref.\ fold 2
     $+2.39$, $+2.96$, $+2.05$, $+1.68$, $+2.70$,
     $+2.13$, $+3.36$, $+2.19$, $+2.74$, $+2.38$ \\
   & \texttt{val\_auc}
-  & $+2.53$ [$+2.26$]; same $n$;
+  & $+2.53$ [$+2.26$]; internal selection split (counts not stored in the run files);
     $+2.37$, $+2.60$, $+2.72$, $+2.31$, $+2.06$,
     $+2.34$, $+2.46$, $+2.18$, $+3.38$, $+2.92$ \\
 \bottomrule

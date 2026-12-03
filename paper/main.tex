@@ -82,18 +82,18 @@ encoders, and three learner splits with ten paired seeds; credit
 requires a one-sided test to show a gain above 0.002 AUC after
 family-wise adjustment, in a retrospective reanalysis. For an
 elapsed-time input on XES3G5M the time package raises AUC by 0.0026. A
-descriptive decomposition along one fixed order of control arms, on one
-fold, assigns about 24\% of that gain to the added branch alone, 38\% to
-a zero-gap indicator that marks record boundaries, and 38\% (95\%
+descriptive decomposition (one order of control arms, one fold) assigns
+about 24\% of that gain to the added branch alone, 38\% to adding an
+indicator of zero gaps (which occur on 58\% of rows), and 38\% (95\%
 interval 33--43\%) to elapsed-time content. With one record per
 attempt the gain falls to 0.0019. Across 29 primary contrasts, a
 single run with the same threshold would credit about 13 and the
-controlled test 3, all of them the time package with the recurrent
-tracer on XES3G5M; the difference reflects rule dependence, not
+controlled test 3, all the recurrent-tracer time package on XES3G5M;
+the difference reflects rule dependence, not
 counted single-run errors. On Junyi,
 completion-time gaps contain the duration of the scored response;
-outcome-based tests credit them, and only an availability check
-rejects them. Unlike single-run ablation, the protocol states which
+they would meet an outcome-based credit criterion, and only an
+availability check rejects them. Unlike single-run ablation, the protocol states which
 control, record structure, and input availability a gain rests on.
 \end{abstract}
 
@@ -143,7 +143,7 @@ We study that question with three research questions.
 \begin{itemize}
   \item \textbf{RQ1 (decomposition).} How much of the AUC gain from an
   elapsed-time branch remains as the control moves from no branch to a
-  zero-input branch and to a boundary-only branch?
+  zero-input branch and to a branch that sees only zero-gap indicators?
   \item \textbf{RQ2 (decision rules).} How sensitive are credit
   decisions to the decision rule, and how consistently do they hold
   across encoders, corpora, and record structures?
@@ -154,7 +154,7 @@ We study that question with three research questions.
 
 To answer them we retrain each component against designated controls
 that keep its map and parameter count while removing its content, add
-a control that keeps only the record-boundary signal, and decide
+a control that keeps only the zero-gap indicator, and decide
 credit with a one-sided paired test against a smallest effect of
 interest, $\tau{=}{+}2.0\times10^{-3}$ AUC, on ten paired seeds with
 family-wise adjustment. The protocol is applied in depth to one
@@ -165,7 +165,7 @@ folds. The contributions are:
   \item \textbf{A descriptive decomposition of a KT timing gain} (RQ1).
   On XES3G5M fold~0, along one fixed order of control arms, about
   $38\%$ of the time-package gain is carried by elapsed-time content,
-  $24\%$ by added capacity, and $38\%$ by a zero-gap boundary indicator;
+  $24\%$ by added capacity, and $38\%$ by adding a zero-gap indicator;
   with one record per attempt the content step is about $27\%$. These
   are shares of a path of separately trained arms, not the causal
   contribution of elapsed time (Section~\ref{sec:time-result}).
@@ -178,8 +178,8 @@ folds. The contributions are:
   rules, not a count of wrong decisions (Section~\ref{sec:rq2}).
   \item \textbf{A real case of timestamp-semantics leakage} (RQ3). On
   Junyi, gaps between completion times contain the duration of the
-  scored response; outcome-based tests credit them, and only an
-  availability check rejects them, including a rebuilt onset time that
+  scored response; they would meet an outcome-based credit criterion,
+  and only an availability check rejects them, including a rebuilt onset time that
   fails a pre-specified check (Section~\ref{sec:junyi-onset-audit}).
 \end{enumerate}
 
@@ -188,9 +188,10 @@ retrospective reanalysis: the decision rule was fixed after an earlier
 analysis of the same runs had been seen (Section~\ref{sec:protocol-threshold}),
 so the three Credited labels are an operating decision, not a
 confirmatory test on unused data. The main results are therefore the
-decomposition (RQ1) and the comparison of decision rules (RQ2), which
-are estimates with intervals and do not depend on the rule; the
-labels are reported with their sensitivity to $\tau$. Second, only the timing message is studied
+decomposition (RQ1), which does not depend on the decision rule, and the
+comparison of decision rules (RQ2), which measures how much the labels
+depend on it; both are estimates with intervals, and the labels are
+reported with their sensitivity to $\tau$. Second, only the timing message is studied
 on all corpora with ten seeds; structural messages are reported as
 diagnostics.
 
@@ -343,7 +344,7 @@ steps,
 \begin{equation}
 \Delta_{\mathrm{pkg}}
 =\underbrace{(\mathrm{T0}-\mathrm{NT})}_{\text{added branch}}
-+\underbrace{(\mathrm{TB}-\mathrm{T0})}_{\text{boundary indicator}}
++\underbrace{(\mathrm{TB}-\mathrm{T0})}_{\text{zero-gap indicator}}
 +\underbrace{(\mathrm{RG}-\mathrm{TB})}_{\text{elapsed-time content}},
 \label{eq:decomp}
 \end{equation}
@@ -393,8 +394,9 @@ $3$, and $1$ at $\tau=1.5$, $2.0$, and $2.5\times10^{-3}$
 \paragraph{Rule history}
 An earlier analysis of the same runs used selection AUC with an
 interval rule (lower end of a two-sided 95\% interval at least $\tau$)
-and an every-seed rule. Those outcomes, and their test-only rescores,
-had been computed and archived
+and an every-seed rule. Those outcomes, and their pooled held-out
+evaluation rescores (Table~\ref{SI-tab:credit-test-10seed}), had been
+computed and archived
 (doi:\texttt{10.5281/zenodo.23558062}) when the rule above was fixed in
 the repository (commits \texttt{bbe4a22} and \texttt{83d0706},
 23~October~2026). The credit labels are therefore a reanalysis that is
@@ -524,19 +526,25 @@ same map only the zero-gap indicator $1[\Delta t{=}0]$ adds $+0.99$
 ($38\%$). Real gaps add a further $+0.99$ ($38\%$, 95\% interval
 $33$--$43\%$). Only the last step depends on how much time passed.
 
-The boundary step reflects how the log is organised. In the KC-expanded
-export a zero gap marks a learner's first row or a later KC-row of the
-same attempt, so the indicator tells the tracer where an attempt starts
-and how many KC-rows it spans. When each attempt is one row, the
-package gain falls to $+1.87\times10^{-3}$; the branch with only the
-boundary indicator recovers $+1.35$ of it ($73\%$), and gap content adds
+The zero-gap step is the gain from adding the indicator
+$1[\Delta t{=}0]$, not a pure record-boundary effect. Zero gaps occur on
+$58.1\%$ of non-first rows of the XES3G5M export
+(Table~\ref{tab:gap-descriptives}); later KC-rows of one attempt, which
+always have a zero gap, are $14.4\%$ of rows, and the remaining zero gaps
+fall between distinct items. The indicator therefore carries attempt
+structure together with other zero-gap information. When each attempt
+is one row, the package gain falls to $+1.87\times10^{-3}$; the branch
+with only the zero-gap indicator recovers $+1.35$ of it ($73\%$), and gap content adds
 $+0.52$ ($27\%$, interval $11$--$42\%$). On the same held-out attempts,
 learners, and seeds, the KC-expanded package scored at attempt level
 still gains $+2.61\times10^{-3}$, against $+1.87\times10^{-3}$ for the
 package trained on one row per attempt (paired difference
 $+0.74\times10^{-3}$, lower bound $+0.33\times10^{-3}$;
-Table~\ref{SI-tab:attempt-grain-compare}). The drop therefore comes from
-training on attempts, not from the evaluation grain.
+Table~\ref{SI-tab:attempt-grain-compare}). This paired comparison is a
+direct test of the two training configurations, on fold~0 only; the
+drop comes from training on attempts, not from the evaluation grain,
+but the two trainings also differ in history length, because a window
+of $400$ KC-rows covers fewer attempts than a window of $400$ attempts.
 
 \input{tables/table_v2_decomposition}
 
@@ -556,15 +564,16 @@ $+0.99$ (five seeds, selection AUC; Table~\ref{SI-tab:a7-query-dt}).
 
 \textbf{Answer to RQ1.} On KC-expanded rows the gain of $+2.62$ against
 no branch falls to $+1.98$ ($76\%$) against a zero-input branch and to
-$+0.99$ ($38\%$) against a boundary-only branch: about a quarter of the
-timing gain is added capacity, the record boundary contributes as much
-as elapsed time, and elapsed-time content carries $38\%$ of the gain.
-With one row per attempt the gain of $+1.87$ against no branch falls to
-$+0.52$ ($27\%$) against a boundary-only branch.
+$+0.99$ ($38\%$) against a zero-gap-indicator branch: about a quarter of
+the timing gain is added capacity, adding the zero-gap indicator
+contributes as much as elapsed-time content, and elapsed-time content
+carries $38\%$ of the gain. With one row per attempt the gain of $+1.87$
+against no branch falls to $+0.52$ ($27\%$) against a
+zero-gap-indicator branch.
 Three limits apply to these shares. They follow one fixed path through
 separately trained arms, so another order of the arms could split the
 gain differently. With one row per attempt no T-zero arm was trained,
-so the $73\%$ combines added capacity and the boundary signal, and only
+so the $73\%$ combines added capacity and the zero-gap indicator, and only
 the $27\%$ content share is comparable with the KC-expanded rows. Both
 analyses are on fold~0 only. Within these limits, a package-level
 ablation would have attributed all of the gain to time.
@@ -660,9 +669,13 @@ both would often credit the time input on its own. This shows that
 single-run decisions are unstable, not that the additional credits are
 false. The one decision that survives
 ten seeds and adjustment holds across three learner folds but not
-across encoders, corpora, or record structures; of those, only the encoder
-difference is shown to be a difference in effect, and it may reflect
-the untuned attention configuration.
+across encoders, corpora, or record structures. Two of those
+differences are tested directly: the encoder difference on folds~0--2,
+which may reflect the untuned attention configuration, and the
+difference between KC-row and attempt training on fold~0
+($+0.74\times10^{-3}$, lower bound $+0.33\times10^{-3}$), where a window of
+$400$ KC-rows also spans fewer attempts than a window of $400$ attempts.
+The corpus difference is not tested.
 
 % =============================================================================
 \section{RQ3: Outcome-based tests versus availability checks}
@@ -675,8 +688,9 @@ timestamps mark completion. Fed to the next-step query, its gap
 contains the duration of the response being scored, and the time
 contrasts gain $+3.4$ to $+4.0\times10^{-3}$, more than on any start-time
 corpus and positive on every seed. Their lower bounds lie well above
-$\tau$, so the one-sided credit test would reject if it were applied;
-the availability check places them in the diagnostic set before any
+$\tau$, so they would meet the earlier interval criterion and would pass
+the one-sided credit test if it were applied; the primary protocol
+places them in the diagnostic set at the availability check, before any
 test is run. Fed to the recurrent input only, where the gap covers
 an item whose response is already known, the same corpus gives a
 smaller gain that is positive on every seed and not credited:
@@ -709,9 +723,10 @@ fold~0: a hint flag enters the recurrent input with probability $0.10$
 when the next response is wrong and $0.03$ when it is right, against a
 clean control drawn at the training rate of $4.4\%$; both share one
 branch and the ten seeds. The leaked hint raises test-only AUC by
-$+5.25\times10^{-3}$ (95\% interval $[+5.08,+5.42]\times10^{-3}$), so its
-lower bound is more than twice $\tau$ and the one-sided credit test rejects on ten seeds
-(Table~\ref{tab:leak-simulation}). Only the record of how each hint was
+$+5.25\times10^{-3}$ (95\% interval $[+5.08,+5.42]\times10^{-3}$); its lower
+bound is more than twice $\tau$, so it would meet the earlier interval
+and seed criteria (Table~\ref{tab:leak-simulation}). As a diagnostic
+input it is excluded from the primary credit test. Only the record of how each hint was
 chosen separates the leaky arm from its control. A data-only check, the
 residual $y_{t+1}-p_{t+1}$, is about $0.19$ lower on hinted positions;
 it flags a dependence but cannot tell leakage from a hint that changes
@@ -733,10 +748,11 @@ supplies $0.007\%$ of the support (Table~\ref{SI-tab:leakage-measured}). It
 detects contamination but saturates at once; the held-out support
 share measures the amount.
 
-\textbf{Answer to RQ3.} Yes on both counts. Outcome-based credit
-tests accept a real completion-time gap and a simulated leaked hint,
-with margins larger than any legitimate gain in this study; only checks
-on when an input is created and how it was chosen reject them.
+\textbf{Answer to RQ3.} Yes on both counts. A real completion-time gap
+and a simulated leaked hint would meet the earlier outcome-based credit
+criterion, with margins larger than any legitimate gain in this study;
+the primary protocol excludes both at the availability check, and only
+checks on when an input is created and how it was chosen reject them.
 
 % =============================================================================
 \section{Discussion}
@@ -752,7 +768,7 @@ reported. Four practices follow.
   against a control that keeps its map and parameter count while
   removing its content, and against one that keeps only the
   record-structure signal it can see. In this study, along one order
-  of arms on one fold, capacity and record boundaries together carried
+  of arms on one fold, capacity and the zero-gap indicator together carried
   about $60\%$ of a timing gain.
   \item \textit{Replace single runs by paired seeds and a threshold.}
   With the same threshold, a single run credited about $13$ of $29$
@@ -766,8 +782,8 @@ reported. Four practices follow.
   component survives one row per attempt.
   \item \textit{Check availability and provenance first.} Ask when
   each input is created relative to the prediction and how hint-like
-  inputs were chosen, before any outcome is computed. Outcome-based
-  tests did not catch either leak in this study.
+  inputs were chosen, before any outcome is computed. In this study an
+  outcome-based test alone would have credited both leaks.
 \end{enumerate}
 For an expert-system designer the timing component on XES3G5M remains
 useful as a package for scoring an item once it has opened, for example
@@ -786,16 +802,17 @@ as such, carries most of the gain.
 \begin{itemize}
   \item \textbf{Reanalysis.} The decision rule and analysis sets were
   fixed after an earlier analysis of the same runs was known; the
-  labels are a reanalysis. The decomposition (RQ1) and the rule
-  comparison (RQ2) are estimates that do not depend on the chosen rule,
-  and the one-row-per-attempt runs and the leakage simulation were
+  labels are a reanalysis. The decomposition (RQ1) does not depend on
+  the chosen rule, the rule comparison (RQ2) reports how the labels
+  depend on it, and the one-row-per-attempt runs and the leakage simulation were
   locked before they were run. A confirmatory test on a further corpus
   with pre-registered predictions is the natural next step.
   \item \textbf{Decomposition.} The three steps are differences
   between separately trained arms along one fixed path; they are not
   shares of a causal decomposition, and another order would need
-  further arms. The boundary indicator is a zero-gap proxy, not a
-  perfect attempt label. The one-row comparison is on fold~0 only, and
+  further arms. The zero-gap indicator is not an attempt label: zero
+  gaps occur on $58.1\%$ of rows, while repeated KC-rows of one attempt
+  are $14.4\%$. The one-row comparison is on fold~0 only, and
   $L{=}400$ counts KC-rows in one training and attempts in the other.
   \item \textbf{Scope of messages.} Only the timing message was run
   with ten seeds on every corpus. Question--KC incidence was tested
@@ -822,7 +839,7 @@ as such, carries most of the gain.
 % =============================================================================
 A timing gain in KT is a sum of parts that one AUC cannot separate.
 In a descriptive decomposition for elapsed time on XES3G5M (fold~0, one
-fixed order of control arms), added capacity and record-boundary cues
+fixed order of control arms), added capacity and the zero-gap indicator
 carry about $62\%$ of the gain and elapsed-time content $38\%$; these
 are not causal shares, and the credited package does not survive one
 row per attempt. Whether structural knowledge, which was
@@ -833,7 +850,7 @@ $3$; that disagreement shows how much credit depends on the rule, not
 how many single-run credits are wrong. The three credited labels are an operating decision of a retrospective
 reanalysis, whose sensitivity to $\tau$ we report. Neither outcome-based rule
 detects inputs that are unavailable at prediction time: a completion
-timestamp on Junyi and a simulated leaked hint pass them, and only
+timestamp on Junyi and a simulated leaked hint would pass them, and only
 availability and provenance checks reject them. Future work should
 test these findings with pre-registered predictions on corpora that
 store both start and end times, add a T-zero arm for one row per
